@@ -1,0 +1,17 @@
+{
+  "name": "Transportmeister",
+  "short_name": "Transportmeister",
+  "description": "Nakliye şirketi kur: yükle, yola çık, büyü.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b4f9c",
+  "theme_color": "#1b4f9c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

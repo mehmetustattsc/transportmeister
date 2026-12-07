@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Transportmeister</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, çalışkan, küçük bir nakliye firmasının ilk günü
+   IDEA: otoyol tabelası + yükleme rampası — mavi Autobahn levhaları, karton koliler, sarı ikaz
+   PICTURE: haritada giden kamyonlar; yükleme ekranında kasa ızgarası ve bantlar
+   COLOUR+TYPE: Autobahn mavisi #1b4f9c, ikaz sarısı #f3c02b, karton #c99a5b; Barlow Semi Condensed (tabela harfi)
+   LAYOUT: dikey telefon, tek sütun, en fazla 480px */
+:root{color-scheme:light dark;--bg:light-dark(#f1eee6,#15181c);--ink:light-dark(#1b1f24,#eef0f2);--mut:light-dark(#5d646c,#9aa3ad);--card:light-dark(#fff,#21262c);--line:light-dark(#dcd7cb,#2f363e);--land:light-dark(#e6e1d3,#232a31);--blue:#1b4f9c;--yel:#f3c02b;--asph:#2b3138;--s1:#ff7a1a;--s2:#14a39a;--s3:#d6336c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.sign{font-family:"Barlow Semi Condensed",Barlow,sans-serif;margin:0}
+button{font:600 16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:0;padding:0 14px;cursor:pointer;color:inherit;background:var(--line)}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--blue);color:#fff}.go{background:var(--yel);color:#1b1f24}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.start{padding:28px 18px 40px;display:grid;gap:22px}
+.plate{background:var(--blue);color:#fff;border-radius:12px;padding:22px 18px;box-shadow:inset 0 0 0 3px #fff,0 0 0 3px var(--blue)}
+.plate h1{font-size:44px;line-height:1.02;font-weight:800}
+.plate p{margin:8px 0 0;opacity:.9}
+.pick{display:grid;gap:8px}.pick h2{font-size:22px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.opt{background:var(--card);border:2px solid var(--line);text-align:start;padding:10px 12px;line-height:1.3}
+.opt[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.opt small{display:block;color:var(--mut);font-weight:400}
+</style>
+<section class="start hide" id="scr-start">
+  <div class="plate"><h1>Transportmeister</h1><p>Bir panelvan, bir bütçe ve koca bir harita. Nakliye imparatorluğun buradan başlıyor.</p></div>
+  <div class="pick"><h2>1. Merkez şehrin</h2><div class="opts" id="pickCity"></div></div>
+  <div class="pick"><h2>2. İlk aracın</h2><div class="opts" id="pickVeh"></div></div>
+  <button class="go" data-act="found" style="min-height:54px;font-size:18px">Şirketi kur</button>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 6px;gap:10px}
+.top .sign{background:var(--blue);color:#fff;padding:4px 10px;border-radius:6px;font-size:20px;font-weight:800;box-shadow:inset 0 0 0 2px #fff}
+.cash{font:800 26px "Barlow Semi Condensed";white-space:nowrap}
+.stats{padding:0 14px;color:var(--mut);font-size:14px}
+.map{position:relative;margin:8px 10px 0;border-radius:14px;overflow:hidden;background:light-dark(#cfd9e3,#1b2229);height:clamp(260px,44vh,420px)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.city text{font:700 7px "Barlow Semi Condensed";fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:2.2px}
+.city{cursor:pointer}
+.fleet{padding:12px 10px;display:grid;gap:8px;flex:1}
+.tk{background:var(--card);border-radius:12px;padding:10px 12px;display:grid;gap:6px;border:1px solid var(--line)}
+.tk .r{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.tk b{font:700 18px "Barlow Semi Condensed"}
+.mut{color:var(--mut);font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--yel);width:0}
+.stars{color:#d99a00;letter-spacing:1px;white-space:nowrap}
+.dock{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.dock button{background:var(--asph);color:#fff}
+</style>
+<section class="hide" id="scr-hq" style="display:flex;flex-direction:column;flex:1">
+  <header class="top"><span class="sign">Transportmeister</span><span class="cash" id="cash"></span></header>
+  <div class="stats" id="stats"></div>
+  <div class="map" id="map"></div>
+  <div class="fleet" id="fleet"></div>
+  <nav class="dock"><button data-act="sheet" data-v="garage">Garaj</button><button data-act="sheet" data-v="staff">Personel</button><button data-act="sheet" data-v="cities">Şubeler</button></nav>
+</section>
+
+<style>
+.ld{position:fixed;inset:0;background:var(--asph);color:#fff;display:flex;flex-direction:column;z-index:20;max-width:480px;margin:0 auto}
+.ld header{display:flex;gap:8px;align-items:center;padding:10px 10px 4px}
+.ld header button{background:#ffffff22;color:#fff}
+.route{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font:700 15px "Barlow Semi Condensed"}
+.chip{padding:2px 8px;border-radius:999px;background:#ffffff1f;white-space:nowrap}
+.chip i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-style:normal;font-size:12px;margin-inline-end:4px;color:#fff}
+.hint{font-size:13px;color:#c9d1da;padding:0 12px}
+.dockarea{flex:1;display:grid;place-items:center;padding:6px}
+.truck{display:grid;justify-items:center}
+.cab{background:var(--blue);color:#fff;border-radius:14px 14px 4px 4px;font:700 12px "Barlow Semi Condensed";padding:4px 0;text-align:center;box-shadow:inset 0 0 0 2px #ffffff55}
+.bed{position:relative;background-color:#3c444d;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);border:3px solid #9aa6b2;border-top:0;border-bottom:0;cursor:pointer;touch-action:manipulation}
+.door{background:repeating-linear-gradient(-45deg,var(--yel) 0 10px,#1b1f24 10px 20px);color:#1b1f24;font:800 11px "Barlow Semi Condensed";text-align:center;border-radius:0 0 6px 6px;padding:2px 0}
+.door span{background:var(--yel);padding:0 6px}
+.bx{position:absolute;border-radius:5px;background:linear-gradient(90deg,transparent 44%,#e9cf9f 44% 56%,transparent 56%),linear-gradient(#d9ae72,#b8894f);box-shadow:inset 0 -3px 0 #0000002a,0 2px 3px #0005;transition:transform .12s}
+.bx b{position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--sc);color:#fff;display:grid;place-items:center;font:700 12px Barlow}
+.bx.sel{outline:3px solid var(--yel);transform:translateY(-3px)}
+.buf{display:flex;gap:8px;align-items:center;padding:4px 12px}
+.slot{width:62px;height:52px;border-radius:8px;border:2px dashed #ffffff55;position:relative;background:none;padding:0}
+.belts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 10px}
+.belt{position:relative;height:118px;border-radius:8px;background:repeating-linear-gradient(0deg,#4a525c 0 6px,#3a4149 6px 12px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;gap:6px;overflow:hidden;animation:roll 1.2s linear infinite}
+@keyframes roll{to{background-position:0 12px}}
+.belt .pc{position:relative;background:none;padding:0;min-height:0}
+.belt .nx{opacity:.45;pointer-events:none;transform:scale(.8)}
+.belt em{position:absolute;bottom:4px;font-size:12px;color:#c9d1da;font-style:normal}
+.acts{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+.acts button{background:#ffffff22;color:#fff}.acts .go{background:var(--yel);color:#1b1f24}
+</style>
+<section class="ld hide" id="scr-load"></section>
+
+<style>
+.sh{position:fixed;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sh .pn{background:var(--bg);width:100%;max-width:480px;max-height:82dvh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.sh .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sh h2{font-size:24px;line-height:1.1}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.it .r{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.it .route .chip{background:var(--line)}
+.price{font:800 20px "Barlow Semi Condensed";white-space:nowrap}
+.toasts{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:40;display:grid;gap:6px;width:min(440px,92vw);pointer-events:none}
+.toast{background:#1b1f24;color:#fff;border-left:5px solid var(--yel);padding:10px 12px;border-radius:8px;font-size:15px;box-shadow:0 6px 18px #0005;animation:tin .25s}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+.proto{font-size:12px;color:var(--mut);text-align:center;padding:4px}
+</style>
+<div class="sh hide" id="sheet"><div class="pn" id="pn"></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="proto">Prototip — sayılar test için, denge sonra ayarlanacak.</div>
+</div>
+
+<script>
+{
+const D=/*DATA*/;
+const E=D.balance.economy,DS=D.balance.driverStars,PR=D.balance.progression,PZ=D.balance.puzzle,M=D.map;
+const $=s=>document.querySelector(s);
+const VEH={};D.balance.vehicles.forEach(v=>VEH[v.id]=v);
+const C={};M.cities.forEach(c=>C[c.id]=c);
+const ids=M.cities.map(c=>c.id);
+const SC=['','var(--s1)','var(--s2)','var(--s3)'];
+const fmt=n=>(n<0?'−':'')+'€'+Math.abs(Math.round(n)).toLocaleString('de-DE');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const secTxt=s=>{s=Math.max(0,Math.ceil(s));return s>=60?Math.floor(s/60)+' dk '+(s%60)+' sn':s+' sn'};
+
+/* yol ağı: en kısa yollar */
+const dist={},nxt={};
+ids.forEach(a=>{dist[a]={};nxt[a]={};ids.forEach(b=>{dist[a][b]=a===b?0:Infinity;nxt[a][b]=a===b?a:null})});
+M.roads.forEach(r=>{dist[r.a][r.b]=dist[r.b][r.a]=r.km;nxt[r.a][r.b]=r.b;nxt[r.b][r.a]=r.a});
+ids.forEach(k=>ids.forEach(i=>ids.forEach(j=>{if(dist[i][k]+dist[k][j]<dist[i][j]){dist[i][j]=dist[i][k]+dist[k][j];nxt[i][j]=nxt[i][k]}})));
+const pathOf=(a,b)=>{const p=[a];while(a!==b){a=nxt[a][b];p.push(a)}return p};
+
+/* harita izdüşümü */
+const kx=Math.cos(49.4*Math.PI/180),K=100,pad=.42;
+const lons=M.cities.map(c=>c.lon),lats=M.cities.map(c=>c.lat);
+const minL=Math.min(...lons)-pad,maxL=Math.max(...lons)+pad,minA=Math.min(...lats)-pad*.7,maxA=Math.max(...lats)+pad*.7;
+const P=(lon,lat)=>[(lon-minL)*kx*K,(maxA-lat)*K];
+const VW=(maxL-minL)*kx*K,VH=(maxA-minA)*K;
+const CP=id=>P(C[id].lon,C[id].lat);
+
+/* durum */
+let S=null,L=null,sheetKind=null,sheetArg=null,dirty=false;
+const KEY='tm_save_v1';
+const save=()=>{if(!S)return;S.saved=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const loadSave=()=>{try{const t=localStorage.getItem(KEY);return t?JSON.parse(t):null}catch(e){return null}};
+const stage=()=>{let s=PR[0];PR.forEach(p=>{if(S.deliveries>=p.from)s=p});return s};
+const stageNo=()=>PR.indexOf(stage())+1;
+const drv=id=>S.drivers.find(d=>d.id===id);
+const trk=id=>S.trucks.find(t=>t.id===id);
+const wage=d=>d.patron?0:DS.wagePerTrip[d.stars-1];
+
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3400)}
+
+/* başlangıç ekranı */
+let pick={city:'HN',veh:'van'};
+function renderStart(){
+  $('#pickCity').innerHTML=M.cities.map(c=>`<button class="opt" data-act="pc" data-v="${c.id}" aria-pressed="${pick.city===c.id}">${c.name}</button>`).join('');
+  $('#pickVeh').innerHTML=['van','lkw75'].map(id=>{const v=VEH[id];return`<button class="opt" data-act="pv" data-v="${id}" aria-pressed="${pick.veh===id}">${v.name}<small>${fmt(v.price)} · ${v.w}×${v.h} kasa<br>Kalan bütçe ${fmt(E.startMoney-v.price)}</small></button>`}).join('');
+}
+function newGame(){
+  const vid=pick.veh;
+  S={money:E.startMoney-VEH[vid].price,hq:pick.city,branches:[pick.city],deliveries:0,freeBoosts:E.freeBoosts,nid:1,trucks:[],drivers:[],orders:{},cands:[]};
+  const d={id:S.nid++,name:'Sen (patron)',stars:1,xp:0,patron:true,trainUntil:0};S.drivers.push(d);
+  addTruck(vid,pick.city,d.id);genCands();save();show('hq');
+  toast('Şirket kuruldu! Araç kartından bir sipariş seç.');
+}
+function addTruck(vid,city,did){const n=S.trucks.filter(t=>t.type===vid).length+1;S.trucks.push({id:S.nid++,type:vid,name:VEH[vid].name+' '+n,city,driver:did||null,status:'idle',trip:null})}
+
+/* siparişler */
+function genOrder(from){
+  const st=stage(),n=1+Math.floor(Math.random()*st.maxStops),stops=[];let cur=from;
+  for(let i=0;i<n;i++){const o=ids.filter(c=>c!==cur&&c!==from&&!stops.includes(c));if(!o.length)break;cur=rnd(o);stops.push(cur)}
+  let km=0,path=[from],p=from;stops.forEach(s=>{km+=dist[p][s];path=path.concat(pathOf(p,s).slice(1));p=s});
+  const v=VEH[rnd([...new Set(S.trucks.map(t=>t.type))])],cap=v.w*v.h;
+  const cells=st.fill>=1?cap:Math.max(3,Math.round(cap*st.fill*(.85+Math.random()*.15)));
+  const mul=S.branches.includes(from)?1:E.noBranchPayMul;
+  return{id:S.nid++,from,stops,km,path,cells,pay:Math.round(cells*km*E.payPerCellKm*mul/10)*10};
+}
+function ordersFor(c){const want=S.branches.includes(c)?E.ordersAtBranch:E.ordersElsewhere;const L=S.orders[c]||(S.orders[c]=[]);while(L.length<want)L.push(genOrder(c));return L}
+const routeHTML=o=>`<span class="chip">${C[o.from].name}</span>`+o.stops.map((s,i)=>`→<span class="chip"><i style="background:${SC[i+1]}">${i+1}</i>${C[s].name}</span>`).join('');
+
+/* şoförler */
+function genCands(){const mx=stage().candidateMaxStars;S.cands=[0,1,2].map(i=>({id:S.nid++,name:rnd(D.balance.driverNames),stars:Math.min(mx,i+1),xp:0,patron:false,trainUntil:0}))}
+function levelUp(d){const need=DS.xpToNext[d.stars-1];if(need&&d.xp>=need){d.stars++;d.xp=0;toast(`${d.name} tecrübe kazandı: artık ${d.stars} yıldız!`)}}
+const freeTruck=()=>S.trucks.find(t=>!t.driver);
+
+/* yolculuk */
+function tripCalc(t,o){const v=VEH[t.type],d=drv(t.driver),i=d.stars-1;return{sec:o.km/(v.speed*DS.speedMul[i]),fuel:o.km*v.fuelPerKm*DS.fuelMul[i],wage:wage(d)}}
+function depart(t,o,share,perfect){
+  const c=tripCalc(t,o),d=drv(t.driver),delay=Math.random()<DS.delayChance[d.stars-1];
+  let pay=o.pay*share;if(share<1)pay*=E.partialPenalty;else if(perfect)pay*=E.perfectBonus;
+  const now=Date.now();
+  t.status='route';t.trip={path:o.path,km:o.km,start:now,end:now+c.sec*(delay?DS.delayMul:1)*1000,pay:Math.round(pay),fuel:Math.round(c.fuel),wage:c.wage,dest:o.stops[o.stops.length-1],delay,perfect:perfect&&share===1};
+  S.orders[o.from]=S.orders[o.from].filter(x=>x.id!==o.id);
+}
+function arrive(t){const r=t.trip,net=r.pay-r.fuel-r.wage;S.money+=net;S.deliveries++;t.city=r.dest;t.status='idle';t.trip=null;const d=drv(t.driver);if(d){d.xp++;levelUp(d)}return{t,net,r}}
+function truckXY(t){
+  const r=t.trip;if(!r)return CP(t.city);
+  const f=Math.min(1,(Date.now()-r.start)/(r.end-r.start));let want=f*r.km;
+  for(let i=1;i<r.path.length;i++){const a=r.path[i-1],b=r.path[i],k=dist[a][b];if(want<=k||i===r.path.length-1){const q=Math.min(1,want/k),A=CP(a),B=CP(b);return[A[0]+(B[0]-A[0])*q,A[1]+(B[1]-A[1])*q]}want-=k}
+  return CP(r.dest);
+}
+
+/* merkez ekranı */
+function mapSVG(){
+  const ol=M.outline.map(p=>P(p[0],p[1]).map(n=>n.toFixed(1)).join(',')).join(' ');
+  const roads=M.roads.map(r=>{const A=CP(r.a),B=CP(r.b),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,w=r.label.length*4+6;return`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#1b4f9c" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(${mx},${my})"><rect x="${-w/2}" y="-5" width="${w}" height="10" rx="2" fill="#1b4f9c" stroke="#fff" stroke-width=".8"/><text text-anchor="middle" y="3.2" font-size="7" font-weight="700" fill="#fff" font-family="Barlow Semi Condensed">${r.label}</text><text text-anchor="middle" y="13" font-size="5.5" style="fill:var(--mut)" font-family="Barlow">${r.km} km</text></g>`}).join('');
+  const cities=M.cities.map(c=>{const[x,y]=CP(c.id),br=S.branches.includes(c.id),hq=S.hq===c.id;return`<g class="city" data-act="sheet" data-v="cities"><circle cx="${x}" cy="${y}" r="10" fill="transparent"/>${br?`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" fill="${hq?'#f3c02b':'#fff'}" stroke="#1b4f9c" stroke-width="1.6"/>`:`<circle cx="${x}" cy="${y}" r="3.6" fill="#fff" stroke="#1b4f9c" stroke-width="1.6"/>`}<text x="${x}" y="${y-8}" text-anchor="middle">${c.name}${hq?' · Merkez':''}</text></g>`}).join('');
+  const trucks=S.trucks.map(t=>`<g id="tr${t.id}"><rect x="-4.5" y="-3" width="9" height="6" rx="1.2" fill="#f3c02b" stroke="#1b1f24" stroke-width=".8"/><rect x="2" y="-3" width="2.5" height="6" fill="#1b4f9c"/></g>`).join('');
+  return`<svg viewBox="0 0 ${VW.toFixed(1)} ${VH.toFixed(1)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Almanya güneybatı haritası"><polygon points="${ol}" style="fill:var(--land);stroke:var(--line)" stroke-width="1"/>${roads}${cities}${trucks}</svg>`;
+}
+function renderHQ(){
+  $('#map').innerHTML=mapSVG();renderFleet();renderTop();moveTrucks();
+}
+function renderTop(){
+  $('#cash').textContent=fmt(S.money);
+  $('#stats').textContent=`${S.deliveries} teslimat · Aşama ${stageNo()}/${PR.length} · Ücretsiz hızlandırma: ${S.freeBoosts}`;
+}
+function renderFleet(){
+  $('#fleet').innerHTML=S.trucks.map(t=>{
+    const v=VEH[t.type],d=t.driver?drv(t.driver):null;let body='';
+    if(!d)body=`<div class="r"><span class="mut">Şoför yok · ${C[t.city].name}</span><button data-act="sheet" data-v="staff">Şoför al</button></div>`;
+    else if(t.status==='route'){const r=t.trip;body=`<div class="r"><span class="mut">→ ${C[r.dest].name} · <span data-eta="${t.id}"></span>${r.delay?' · trafik!':''}</span><button class="go" data-act="boost" data-v="${t.id}">${S.freeBoosts>0?'Hızlandır (ücretsiz)':'Reklamla hızlandır'}</button></div><div class="bar"><i data-bar="${t.id}"></i></div>`}
+    else if(d.trainUntil>Date.now())body=`<div class="r"><span class="mut">${d.name} eğitimde · <span data-train="${d.id}"></span></span></div>`;
+    else body=`<div class="r"><span class="mut">${C[t.city].name}'da bekliyor</span><button class="pri" data-act="orders" data-v="${t.id}">Sipariş seç</button></div>`;
+    return`<article class="tk"><div class="r"><b>${t.name}</b><span class="mut">${v.w}×${v.h} · ${d?d.name+' <span class="stars">'+stars(d.stars)+'</span>':''}</span></div>${body}</article>`;
+  }).join('');
+  tickBars();
+}
+function tickBars(){
+  const now=Date.now();
+  S.trucks.forEach(t=>{if(!t.trip)return;const e=document.querySelector(`[data-eta="${t.id}"]`),b=document.querySelector(`[data-bar="${t.id}"]`);if(e)e.textContent=secTxt((t.trip.end-now)/1000);if(b)b.style.width=Math.min(100,(now-t.trip.start)/(t.trip.end-t.trip.start)*100)+'%'});
+  S.drivers.forEach(d=>{const e=document.querySelector(`[data-train="${d.id}"]`);if(e)e.textContent=secTxt((d.trainUntil-now)/1000)});
+}
+function moveTrucks(){const seen={};S.trucks.forEach(t=>{const g=document.getElementById('tr'+t.id);if(!g)return;let[x,y]=truckXY(t);if(!t.trip){const k=t.city;seen[k]=(seen[k]||0)+1;x+=(seen[k]-1)*7-4;y+=9}g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`)})}
+
+/* paneller */
+function openSheet(kind,arg){sheetKind=kind;sheetArg=arg;$('#sheet').classList.remove('hide');renderSheet()}
+function closeSheet(){sheetKind=null;$('#sheet').classList.add('hide')}
+function renderSheet(){
+  if(!sheetKind)return;let h='',title='';const now=Date.now();
+  if(sheetKind==='orders'){const t=trk(sheetArg),v=VEH[t.type],cap=v.w*v.h;title=`Siparişler — ${C[t.city].name}`;
+    h=`<p class="mut" style="margin:0">${t.name} · kasa ${cap} birim${S.branches.includes(t.city)?'':' · Bu şehirde şube yok: daha az ve daha ucuz iş'}</p>`+ordersFor(t.city).map(o=>{const c=tripCalc(t,o),fits=o.cells<=cap;return`<div class="it"><div class="route">${routeHTML(o)}</div><div class="r"><span class="mut">${o.km} km · ${o.cells} birim yük · ~${secTxt(c.sec)}</span><span class="price">${fmt(o.pay)}</span></div><div class="r"><span class="mut">Yakıt ${fmt(c.fuel)} · Maaş ${fmt(c.wage)} → net ~${fmt(o.pay-c.fuel-c.wage)}</span><button class="pri" data-act="load" data-v="${o.id}" ${fits?'':'disabled'}>${fits?'Yüklemeye başla':'Büyük araç gerekir'}</button></div></div>`}).join('');}
+  if(sheetKind==='garage'){title='Garaj';
+    h=D.balance.vehicles.map(v=>{const lock=S.deliveries<v.unlockAt;return`<div class="it"><div class="r"><b style="font:700 19px 'Barlow Semi Condensed'">${v.name}</b><span class="price">${fmt(v.price)}</span></div><div class="r"><span class="mut">Kasa ${v.w}×${v.h} · hız ${v.speed} · yakıt ${v.fuelPerKm} €/km</span><button class="pri" data-act="buy" data-v="${v.id}" ${lock||S.money<v.price?'disabled':''}>${lock?`${v.unlockAt} teslimatta açılır`:'Satın al'}</button></div></div>`}).join('')+`<p class="mut">Yeni araçlar merkezde (${C[S.hq].name}) teslim edilir ve şoför ister.</p><button data-act="reset">${sheetArg==='r'?'Emin misin? Tekrar dokun: her şey silinir':'Yeni oyun başlat'}</button>`;}
+  if(sheetKind==='staff'){title='Personel';
+    h=S.drivers.map(d=>{const t=S.trucks.find(t=>t.driver===d.id),need=DS.xpToNext[d.stars-1],tr=d.trainUntil>now,busy=t&&t.status!=='idle',cost=DS.trainCost[d.stars-1];return`<div class="it"><div class="r"><b>${d.name}</b><span class="stars">${stars(d.stars)}</span></div><div class="r"><span class="mut">${t?t.name:'Araçsız'} · maaş ${fmt(wage(d))}/sefer · tecrübe ${need?d.xp+'/'+need:'en üst'}</span>${d.stars<5?`<button data-act="train" data-v="${d.id}" ${tr||busy||S.money<cost?'disabled':''}>${tr?'Eğitimde':`Eğit +1★ ${fmt(cost)}`}</button>`:''}</div></div>`}).join('')+
+    `<h3 style="font-size:20px;margin-top:6px">Aday şoförler</h3>`+(freeTruck()?'':`<p class="mut" style="margin:0">Önce şoförsüz bir araç lazım (Garaj).</p>`)+
+    S.cands.map(c=>{const i=c.stars-1;return`<div class="it"><div class="r"><b>${c.name}</b><span class="stars">${stars(c.stars)}</span></div><div class="r"><span class="mut">Maaş ${fmt(DS.wagePerTrip[i])}/sefer · hız ×${DS.speedMul[i]} · yakıt ×${DS.fuelMul[i]} · gecikme %${Math.round(DS.delayChance[i]*100)}</span><button class="pri" data-act="hire" data-v="${c.id}" ${freeTruck()?'':'disabled'}>İşe al</button></div></div>`}).join('')+
+    `<button data-act="refresh" ${S.money<E.candidateRefreshCost?'disabled':''}>Yeni adaylar (${fmt(E.candidateRefreshCost)})</button>`;}
+  if(sheetKind==='cities'){title='Şehirler ve şubeler';
+    h=M.cities.map(c=>{const br=S.branches.includes(c.id),n=S.trucks.filter(t=>t.status==='idle'&&t.city===c.id).length;return`<div class="it"><div class="r"><b style="font:700 19px 'Barlow Semi Condensed'">${c.name}</b><span class="mut">${S.hq===c.id?'Merkez':br?'Şube':'Şube yok'}</span></div><div class="r"><span class="mut">${n} araç burada · ${br?E.ordersAtBranch+' sipariş, tam ücret':E.ordersElsewhere+' sipariş, ücret ×'+E.noBranchPayMul}</span>${br?'':`<button class="pri" data-act="branch" data-v="${c.id}" ${S.money<E.branchPrice?'disabled':''}>Şube aç ${fmt(E.branchPrice)}</button>`}</div></div>`}).join('');}
+  if(sheetKind==='welcome'){title='Tekrar hoş geldin';h=sheetArg}
+  $('#pn').innerHTML=`<div class="hd"><h2>${title}</h2><button data-act="close" aria-label="Kapat">Kapat</button></div>`+h;
+}
+
+/* yükleme bulmacası */
+function genPuzzle(W,H,n,target,shapes){
+  const g=Array(H).fill(0).map(()=>Array(W).fill(null)),pcs=[];let id=0;
+  const hs=Array(n).fill(Math.floor(H/n));for(let i=0;i<H%n;i++)hs[n-1-i]++;
+  let bottom=H;
+  hs.forEach((h,si)=>{const top=bottom-h,stop=si+1;
+    for(let y=top;y<bottom;y++)for(let x=0;x<W;x++){if(g[y][x]!==null)continue;
+      const opts=[];if(shapes.includes('2x2'))opts.push([2,2,.3]);if(shapes.includes('1x2'))opts.push([1,2,.35],[2,1,.35]);opts.push([1,1,.25]);
+      opts.sort((a,b)=>Math.random()*b[2]-Math.random()*a[2]);
+      for(const[w,hh]of opts){if(x+w>W||y+hh>bottom)continue;let ok=true;for(let yy=y;yy<y+hh;yy++)for(let xx=x;xx<x+w;xx++)if(g[yy][xx]!==null)ok=false;if(!ok)continue;
+        const p={id:id++,w,h:hh,stop};pcs.push(p);for(let yy=y;yy<y+hh;yy++)for(let xx=x;xx<x+w;xx++)g[yy][xx]=p.id;break}}
+    bottom=top});
+  let cells=W*H;
+  while(cells>target){const c=shuf(pcs.filter(p=>pcs.filter(q=>q.stop===p.stop).length>1));if(!c.length)break;const p=c[0];pcs.splice(pcs.indexOf(p),1);cells-=p.w*p.h}
+  pcs.forEach(p=>{if(p.w!==p.h&&Math.random()<.5)[p.w,p.h]=[p.h,p.w]});
+  return shuf(pcs);
+}
+function startLoad(oid){
+  const t=trk(sheetArg),o=ordersFor(t.city).find(x=>x.id===oid),v=VEH[t.type];
+  const pcs=genPuzzle(v.w,v.h,o.stops.length,o.cells,stage().shapes),belts=Array(PZ.belts).fill(0).map(()=>[]),P={};
+  pcs.forEach((p,i)=>{p.belt=i%PZ.belts;p.at=null;belts[p.belt].push(p.id);P[p.id]=p});
+  L={t,o,W:v.w,H:v.h,P,belts,buf:Array(PZ.bufferSlots).fill(null),sel:null,fixes:0,grid:Array(v.h).fill(0).map(()=>Array(v.w).fill(null))};
+  t.status='loading';closeSheet();$('#scr-load').classList.remove('hide');renderLoad();
+}
+function cs(){return Math.max(30,Math.min(64,Math.floor((Math.min(innerWidth,480)-60)/L.W),Math.floor(innerHeight*.34/L.H)))}
+function boxHTML(p,size,extra){const w=p.w*size-4,h=p.h*size-4;return`<span class="bx ${L.sel===p.id?'sel':''}" style="--sc:${SC[p.stop]};width:${w}px;height:${h}px;${extra||''}"><b>${p.stop}</b></span>`}
+function renderLoad(){
+  const s=cs(),placed=Object.values(L.P).filter(p=>p.at),all=Object.values(L.P),pc=placed.reduce((a,p)=>a+p.w*p.h,0),tc=all.reduce((a,p)=>a+p.w*p.h,0);
+  const boxes=placed.map(p=>`<span data-pid="${p.id}">${boxHTML(p,s,`left:${p.at[0]*s+2}px;top:${p.at[1]*s+2}px;`)}</span>`).join('');
+  const belts=L.belts.map(b=>{const f=b[0]!=null?L.P[b[0]]:null,n=b[1]!=null?L.P[b[1]]:null;return`<div class="belt">${f?`<button class="pc" data-act="pick" data-v="${f.id}" aria-label="Kutu, durak ${f.stop}" style="width:${f.w*22}px;height:${f.h*22}px">${boxHTML(f,22,'left:2px;top:2px')}</button>`:''}${n?`<span class="pc nx" style="width:${n.w*22}px;height:${n.h*22}px">${boxHTML(n,22,'left:2px;top:2px')}</span>`:''}${b.length>2?`<em>+${b.length-2}</em>`:''}</div>`}).join('');
+  const buf=L.buf.map((id,i)=>{const p=id!=null?L.P[id]:null;return`<button class="slot" data-act="buf" data-v="${i}" aria-label="Ara alan ${i+1}">${p?boxHTML(p,16,`left:${(58-p.w*16)/2}px;top:${(48-p.h*16)/2}px`):''}</button>`}).join('');
+  const done=pc===tc;
+  $('#scr-load').innerHTML=`<header><button data-act="cancel">Vazgeç</button><div class="route">${routeHTML(L.o)}</div></header>
+  <div class="hint">Kapıya yakın = ilk durak. Bantın önündeki kutuya dokun, sonra kasaya dokun. Seçili kutuya tekrar dokun: döndür. Kasadaki kutuya dokun: banda geri döner.</div>
+  <div class="dockarea"><div class="truck"><div class="cab" style="width:${L.W*s+6}px">KABİN · ${L.t.name}</div><div class="bed" id="bed" style="width:${L.W*s+6}px;height:${L.H*s}px;background-size:${s}px ${s}px;background-position:0 0">${boxes}</div><div class="door" style="width:${L.W*s+6}px"><span>KAPI · 1. durak buradan iner</span></div></div></div>
+  <div class="buf"><span class="hint" style="padding:0">Ara alan</span>${buf}<span class="hint" style="margin-inline-start:auto;padding:0">${pc}/${tc} birim</span></div>
+  <div class="belts">${belts}</div>
+  <div class="acts"><button data-act="rot" ${L.sel==null?'disabled':''}>Döndür</button><button data-act="part" ${pc&&!done?'':'disabled'}>Eksik gönder (%${Math.round(pc/tc*100)})</button><button class="go" data-act="depart" ${done?'':'disabled'}>Yola çık${done&&!L.fixes?' · kusursuz +%10':''}</button></div>`;
+  $('#bed').addEventListener('click',bedTap);
+}
+function where(id){for(const b of L.belts)if(b[0]===id)return'belt';if(L.buf.includes(id))return'buf';return null}
+function take(id){for(const b of L.belts)if(b[0]===id){b.shift();return}const i=L.buf.indexOf(id);if(i>=0)L.buf[i]=null}
+function check(p,x,y){
+  if(x<0||y<0||x+p.w>L.W||y+p.h>L.H)return'out';
+  for(let yy=y;yy<y+p.h;yy++)for(let xx=x;xx<x+p.w;xx++)if(L.grid[yy][xx]!==null)return'occ';
+  for(let cx=x;cx<x+p.w;cx++){let mx=0;for(let cy=L.H-1;cy>=0;cy--){const id=(cy>=y&&cy<y+p.h)?p.id:L.grid[cy][cx];if(id===null)continue;const st=L.P[id].stop;if(st<mx)return'lifo';mx=Math.max(mx,st)}}
+  return'ok';
+}
+function bedTap(e){
+  const r=e.currentTarget.getBoundingClientRect(),s=cs(),x=Math.floor((e.clientX-r.left-3)/s),y=Math.floor((e.clientY-r.top)/s);
+  if(L.sel!=null){const p=L.P[L.sel];let first=null;
+    for(const[ax,ay]of[[x,y],[x-p.w+1,y],[x,y-p.h+1],[x-p.w+1,y-p.h+1]]){const c=check(p,ax,ay);if(!first)first=c;if(c==='ok'){take(p.id);p.at=[ax,ay];for(let yy=ay;yy<ay+p.h;yy++)for(let xx=ax;xx<ax+p.w;xx++)L.grid[yy][xx]=p.id;L.sel=null;renderLoad();return}}
+    toast(first==='lifo'?'Olmaz: bu kutu başka durağın kutularını kapatır. Kapıya yakın = ilk durak.':first==='occ'?'Orası dolu.':'Kasaya sığmıyor — döndürmeyi dene.');return}
+  const id=y>=0&&y<L.H&&x>=0&&x<L.W?L.grid[y][x]:null;
+  if(id!==null){const p=L.P[id];for(let yy=0;yy<L.H;yy++)for(let xx=0;xx<L.W;xx++)if(L.grid[yy][xx]===id)L.grid[yy][xx]=null;p.at=null;L.belts[p.belt].unshift(id);L.fixes++;renderLoad()}
+}
+function finishLoad(share){const perfect=!L.fixes;depart(L.t,L.o,share,perfect);L=null;$('#scr-load').classList.add('hide');save();renderHQ();toast('Yola çıktı!')}
+
+/* eylemler */
+const ACT={
+  pc:v=>{pick.city=v;renderStart()},pv:v=>{pick.veh=v;renderStart()},found:()=>newGame(),
+  sheet:v=>openSheet(v),close:()=>closeSheet(),orders:v=>openSheet('orders',+v),load:v=>startLoad(+v),
+  boost:v=>{const t=trk(+v);if(!t||!t.trip)return;if(S.freeBoosts>0)S.freeBoosts--;else toast('Prototipte reklam yok — bu sefer bedava.');t.trip.end=Date.now();tick()},
+  buy:v=>{const p=VEH[v];if(S.money<p.price)return;S.money-=p.price;addTruck(v,S.hq);save();renderHQ();renderSheet();toast(p.name+' alındı. Personel’den şoför bul.')},
+  hire:v=>{const c=S.cands.find(x=>x.id===+v),t=freeTruck();if(!c||!t)return;S.drivers.push(c);t.driver=c.id;S.cands=S.cands.filter(x=>x!==c);if(S.cands.length<1)genCands();save();renderHQ();renderSheet();toast(c.name+' işe alındı → '+t.name)},
+  refresh:()=>{S.money-=E.candidateRefreshCost;genCands();save();renderTop();renderSheet()},
+  train:v=>{const d=drv(+v),c=DS.trainCost[d.stars-1];if(S.money<c)return;S.money-=c;d.trainUntil=Date.now()+DS.trainSeconds[d.stars-1]*1000;save();renderHQ();renderSheet()},
+  branch:v=>{if(S.money<E.branchPrice)return;S.money-=E.branchPrice;S.branches.push(v);S.orders[v]=[];save();renderHQ();renderSheet();toast(C[v].name+' şubesi açıldı!')},
+  reset:()=>{if(sheetArg!=='r'){sheetArg='r';renderSheet();return}try{localStorage.removeItem(KEY)}catch(e){}S=null;closeSheet();show('start')},
+  pick:v=>{v=+v;if(L.sel===v){const p=L.P[v];[p.w,p.h]=[p.h,p.w]}else L.sel=v;renderLoad()},
+  rot:()=>{if(L.sel==null)return;const p=L.P[L.sel];[p.w,p.h]=[p.h,p.w];renderLoad()},
+  buf:v=>{v=+v;const id=L.buf[v];if(id!=null){L.sel=L.sel===id?null:id}else if(L.sel!=null&&where(L.sel)==='belt'){take(L.sel);L.buf[v]=L.sel}renderLoad()},
+  cancel:()=>{L.t.status='idle';L=null;$('#scr-load').classList.add('hide');renderHQ()},
+  part:()=>{const all=Object.values(L.P),tc=all.reduce((a,p)=>a+p.w*p.h,0),pc=all.filter(p=>p.at).reduce((a,p)=>a+p.w*p.h,0);finishLoad(pc/tc)},
+  depart:()=>finishLoad(1)
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet'){closeSheet();return}
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b.dataset.v);
+});
+
+/* zaman akışı */
+function tick(){
+  if(!S)return;const now=Date.now();let ch=false;
+  S.trucks.forEach(t=>{if(t.status==='route'&&t.trip&&now>=t.trip.end){const a=arrive(t);ch=true;toast(`${t.name} ${C[a.t.city].name}'a ulaştı: net ${fmt(a.net)}${a.r.perfect?' (kusursuz yükleme)':''}`)}});
+  S.drivers.forEach(d=>{if(d.trainUntil&&now>=d.trainUntil){d.trainUntil=0;d.stars=Math.min(5,d.stars+1);d.xp=0;ch=true;toast(`${d.name} eğitimi bitirdi: ${d.stars} yıldız!`)}});
+  if(ch){save();if(!L)renderHQ();if(sheetKind&&sheetKind!=='orders')renderSheet()}
+  else if(!L){tickBars();moveTrucks()}
+}
+function show(s){$('#scr-start').classList.toggle('hide',s!=='start');$('#scr-hq').classList.toggle('hide',s!=='hq');if(s==='start')renderStart();if(s==='hq')renderHQ()}
+
+/* açılış + çevrimdışı kazanç */
+S=loadSave();
+if(S){
+  const now=Date.now();let n=0,sum=0;
+  S.trucks.forEach(t=>{if(t.status==='loading')t.status='idle';if(t.status==='route'&&now>=t.trip.end){const a=arrive(t);n++;sum+=a.net}});
+  show('hq');
+  if(n)openSheet('welcome',`<p style="margin:0;font-size:18px">Sen yokken kamyonların <b>${n} teslimat</b> yaptı.</p><p class="price" style="margin:0">Net ${fmt(sum)}</p><p class="mut" style="margin:0">Yoldaki araçlar sen yokken de ilerler.</p>`);
+  save();
+}else show('start');
+setInterval(tick,250);setInterval(save,5000);
+addEventListener('resize',()=>{if(L)renderLoad()});
+}
+</script>
+</body>
+</html>

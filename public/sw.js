@@ -6,6 +6,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
+  if (u.pathname.includes('/unity/')) return; // Unity web build: büyük dosyalar, tarayıcı kendisi yönetir
   if (u.origin !== location.origin) { // yazı tipleri: önce önbellek
     e.respondWith(caches.open(VERSION).then(c => c.match(e.request).then(r => r || fetch(e.request).then(n => { c.put(e.request, n.clone()); return n; }).catch(() => r))));
     return;

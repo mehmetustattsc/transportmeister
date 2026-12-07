@@ -13,7 +13,10 @@ Nakliye şirketi kurma oyunu. **Emek** kısmı bir yükleme bulmacası (sort), *
 
 ## Temel kurallar
 
-- Kasa üstten görünür: kabin üstte, kapı altta. Kapıya yakın kutular ilk durağa ait olmalı. Her sütunda kapıdan içeri doğru durak numarası azalamaz.
+- Kasa üstten görünür: kabin üstte, kapı altta. Kutu kapıdan girer ve kabine doğru kayar (ters Tetris). Kapıya yakın kutular ilk durağa ait olmalı, yani en son inecekler önce yüklenir.
+- Parçalar Tetris şekilli (I, L, T, S, kare). Kasa üst üste katlardan oluşur; kat dolunca yeşile döner, üst kata geçilir (her dolu kat +%5).
+- Ekspres siparişler: süre içinde yüklersen ×1,5, süre kaçarsa normal ücret.
+- İlk yüklemede oyun kendini oynatarak gösterir (öğretici).
 - Bantlarda sadece öndeki kutu alınabilir. Ara alanda 2 kutu bekletilebilir.
 - Kusursuz yükleme %10 bonus getirir. Eksik gönderilen yükten daha az para kazanılır.
 - Şoförler 1–5 yıldızlıdır. Yıldız hızı, yakıtı, gecikme riskini ve maaşı belirler. Tecrübe ya da eğitimle yıldız artar. 5 yıldız ileride otomatik yüklemeyi açacak.

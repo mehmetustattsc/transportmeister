@@ -1,0 +1,15 @@
+{
+  "id": 18,
+  "type": "blast",
+  "name": "Kırtasiye",
+  "w": 7,
+  "h": 9,
+  "kinds": 5,
+  "moves": 27,
+  "reward": 5000,
+  "perfectLeft": 4,
+  "heavy": false,
+  "tutorial": false,
+  "seed": 226,
+  "crates": [[0,0],[2,0],[4,0],[6,0],[1,2],[3,2],[5,2],[0,4],[2,4],[4,4],[6,4],[3,7]]
+}

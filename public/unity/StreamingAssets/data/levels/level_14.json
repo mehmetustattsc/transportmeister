@@ -1,0 +1,14 @@
+{
+  "id": 14,
+  "type": "merge",
+  "name": "Beyaz eşya",
+  "w": 5,
+  "h": 6,
+  "taps": 19,
+  "reward": 4100,
+  "perfectLeft": 3,
+  "heavy": false,
+  "tutorial": false,
+  "goal": {"4": 2},
+  "start": [[0,0,2],[4,0,1]]
+}

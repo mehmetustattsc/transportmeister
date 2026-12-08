@@ -1,0 +1,14 @@
+{
+  "id": 11,
+  "type": "merge",
+  "name": "Paketleme masası",
+  "w": 5,
+  "h": 6,
+  "taps": 8,
+  "reward": 3000,
+  "perfectLeft": 3,
+  "heavy": false,
+  "tutorial": true,
+  "goal": {"3": 1},
+  "start": []
+}

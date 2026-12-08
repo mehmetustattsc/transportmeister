@@ -1,0 +1,14 @@
+{
+  "id": 19,
+  "type": "merge",
+  "name": "Dağıtım merkezi",
+  "w": 5,
+  "h": 6,
+  "taps": 31,
+  "reward": 5600,
+  "perfectLeft": 3,
+  "heavy": false,
+  "tutorial": false,
+  "goal": {"3": 3, "4": 2},
+  "start": [[1,0,2],[3,0,2]]
+}

@@ -1,0 +1,14 @@
+{
+  "id": 12,
+  "type": "merge",
+  "name": "Kargo bandı",
+  "w": 5,
+  "h": 6,
+  "taps": 12,
+  "reward": 3300,
+  "perfectLeft": 3,
+  "heavy": false,
+  "tutorial": false,
+  "goal": {"3": 2},
+  "start": [[0,0,1],[4,0,1]]
+}

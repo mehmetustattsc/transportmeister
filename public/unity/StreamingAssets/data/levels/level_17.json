@@ -1,0 +1,14 @@
+{
+  "id": 17,
+  "type": "merge",
+  "name": "Mobilyacı",
+  "w": 5,
+  "h": 6,
+  "taps": 27,
+  "reward": 5200,
+  "perfectLeft": 3,
+  "heavy": false,
+  "tutorial": false,
+  "goal": {"4": 1, "5": 1},
+  "start": [[0,0,3],[4,0,1],[2,0,1]]
+}

@@ -1,0 +1,14 @@
+{
+  "id": 15,
+  "type": "merge",
+  "name": "İlk palet",
+  "w": 5,
+  "h": 6,
+  "taps": 26,
+  "reward": 4800,
+  "perfectLeft": 3,
+  "heavy": false,
+  "tutorial": false,
+  "goal": {"3": 2, "5": 1},
+  "start": [[0,0,2],[4,0,2]]
+}

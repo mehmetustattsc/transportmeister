@@ -1,0 +1,15 @@
+{
+  "id": 20,
+  "type": "blast",
+  "name": "Bayram siparişi",
+  "w": 7,
+  "h": 9,
+  "kinds": 5,
+  "moves": 30,
+  "reward": 6000,
+  "perfectLeft": 4,
+  "heavy": false,
+  "tutorial": false,
+  "seed": 240,
+  "crates": [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[0,3],[2,3],[4,3],[6,3],[1,6],[3,6],[5,6]]
+}

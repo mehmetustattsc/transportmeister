@@ -1,0 +1,14 @@
+{
+  "id": 13,
+  "type": "merge",
+  "name": "Toptancı",
+  "w": 5,
+  "h": 6,
+  "taps": 15,
+  "reward": 3700,
+  "perfectLeft": 3,
+  "heavy": false,
+  "tutorial": false,
+  "goal": {"3": 1, "4": 1},
+  "start": [[2,0,2]]
+}

@@ -127,3 +127,52 @@ Mevcut merge çok basit (bot her bölümü kolayca kazanıyor). Tasty Travels hi
 - **Sipariş kartları:** Üstte 2–3 sipariş kartı dursun, her biri farklı eşyalar istesin. Kart tamamlanınca koliler tepsiye uçsun.
 - **Kaybetme:** Bölüm hedefi tüm kartları bitirmek. Sınırlı üretim hakkı var, hak biterse +5 hak (ileride reklamla) ya da yeniden dene.
 - **Ödül:** Birleştirmede çıkan küçük ödüller (para, ücretsiz hızlandırma) olsun.
+
+## 8. Düzeltme 2 (8 Aralık gecesi, Mehmet'in geri bildirimi)
+
+### A) Açılış = öğretici bölümler (şirketi bulmacalarla kur)
+Ayrı bir öğretici ekranı olmayacak. İlk 4 bölüm hem bulmacayı hem oyunun akışını öğretir; her bölümün sonunda bir kutlama kartı çıkar:
+1. **Bölüm 1** (çok kolay blast) → "Tebrikler! İlk dükkânını açtın." Merkez şehirde depo/dükkân haritada "pop" diye belirir.
+2. **Bölüm 2** → "Tebrikler! İlk aracını aldın." Panelvan garaja gelir.
+3. **Bölüm 3** → "Tebrikler! İlk şoförünü işe aldın." Personel paneli kısaca tanıtılır.
+4. **Bölüm 4** → ilk gerçek sipariş. Ödül yüklemesi, kamyon yola çıkar, teslimatta para yatar.
+
+Bu 4 bölüm araç ya da sipariş gerektirmez, çünkü onları zaten bu bölümler kazandırır. 5. bölümden itibaren normal düzen (Düzeltme 1-A: filo = enerji) başlar. Eski başlangıç ekranı (şehir ve araç seçimi) kalkar. Merkez şehir varsayılan olarak Heilbronn olur; şehir seçimi istenirse Ayarlar'a taşınır.
+
+### B) Boşta bölüm: "Depo işi" (araç yokken de oynanabilir)
+Bütün kamyonlar yoldayken oyuncu beklemek zorunda kalmasın:
+- Harita "Bütün kamyonlar yolda" derken yanında bir **"Depo işi"** düğmesi olur. Oyuncu sıradaki bulmaca bölümünü oynar.
+- **Ödül küçük:** Oyuncunun son 5 teslimatının ortalama net kazancının yaklaşık %10'u. Başta en az €100, en fazla normal teslimatın %15'i. Bölüm ilerlemesi sayılır, ama teslimat sayılmaz ve şoföre tecrübe vermez.
+- **Amaç:** Teslimat beklenirken oyuncu oyunda kalsın ve azar azar para biriksin. Asıl kazanç hâlâ kamyonlardan gelsin. Böylece araç ve şoför almak anlamlı kalır.
+- Ödül oranı `balance.json` içinde tutulur (`idleJobShare: 0.10`, `idleJobMin: 100`, `idleJobMaxShare: 0.15`).
+
+### C) Ekonomi matematiğini düzelt
+**Bulgu:** Fiyatlar oyun ilerledikçe kendiliğinden artmıyor, `balance.json` içinde sabit. Ama 8 Aralık 00:22'deki "denge" adımı bütün fiyatları tek seferde 3–10 kat yükseltmiş:
+
+| Kalem | Önce | Şimdi |
+|---|---|---|
+| Şube | €8.000 | €26.000 |
+| Şoför eğitimi 1→2★ | €1.500 | €15.000 |
+| Panelvan | €6.000 | €32.000 |
+| Maaş (1★) | €60 | €200 |
+
+Ayrıca eğitim ücreti şoförün mevcut yıldızına göre artıyor. Eğitim pahalılığı orantısız (10 kat).
+
+**Yeni ilke: fiyatlar "kaç teslimatlık kazanç" ile ayarlanır.** Normal bir teslimatın o aşamadaki ortalama net kazancına **T** diyelim:
+
+| Kalem | Hedef |
+|---|---|
+| 2. araç (Panelvan) | ~5–6 T |
+| 7,5 t kamyon | ~10 T |
+| 18 t kamyon | ~20 T |
+| 1. şube | ~12 T |
+| Sonraki şubeler | her biri bir öncekinin ×1,5'i |
+| Eğitim 1→2★ | ~3 T |
+| Eğitim 2→3★ | ~5 T |
+| Eğitim 3→4★ | ~8 T |
+| Eğitim 4→5★ | ~12 T |
+| Maaş | teslimat netinin en fazla %15–20'si |
+
+- Araçlar büyüdükçe pahalanır (tamam). Şubeler sayıca arttıkça pahalanır (Mehmet onaylıyor). Eğitim kademeli artar ama sıçramaz.
+- Küçük bir simülasyonla kontrol et: ilk 30 dakikada oyuncu en az 2 araç ve 1 şube alabilmeli, ilk eğitimi 15. teslimat civarında yapabilmeli.
+- Yeni fiyat tablosunu PROGRESS.md'ye "Onay bekleyen kararlar" altında tablo olarak yaz. Mehmet onaylamadan büyük değişiklik yapma; küçük ayarları yapıp not düş.

@@ -198,3 +198,45 @@ Ayrıca eğitim ücreti şoförün mevcut yıldızına göre artıyor. Eğitim p
 - **Gösterim:** Garaj ekranında her aracın durum çubuğu. Tamir anında küçük bir efekt (kıvılcım + "yeni gibi!").
 - **Denge hedefi:** Ortalama oyuncu her 8–10 teslimatta 2–3 "Depo işi" oynayarak tamir masrafını çıkarabilsin. Bütün sayılar `balance.json` içinde tutulur: `wearPerTrip`, `repairThreshold`, `repairWrenches`, `wrenchPerIdleLevel` ve diğerleri.
 - **İleride:** Anahtar başka şeylerde de kullanılabilir: araç yükseltmesi (hız, kapasite), etkinlik ödülleri.
+
+## 10. Merge bulmacası: kesin tarif (7-B'nin yerine geçer)
+
+Mehmet'in örnek ekran görüntüsü: `docs/ref/merge_ornek_tasty_travels.png`. Bu ekranı **birebir yapı olarak** örnek al: ekranın düzeni ve kurallar aynı olsun, tema bizim olsun. Şu anki basit merge bu tarife göre baştan yazılacak.
+
+### Ekran düzeni (yukarıdan aşağı)
+1. **Hedef zinciri (üst şerit):** Bölümde üretilmesi gereken eşyalar soldan sağa sıralı. Yapılanlar renkli ve yeşil çubukla bağlı, henüz yapılmayanlar gölge silüet olarak görünür.
+   - Örnek: Koli → Büyük koli → Palet → Streçli palet → Konteyner.
+   - Zincirin sonuncusu üretilince bölüm kazanılır. Her hedef üretildiğinde tahtadan uçup şeride oturur.
+2. **Tahta:** 7 sütun × 8 satır, büyük ve tombul kareler.
+   - **Eşyalar:** Başta tahtanın bir kısmı düşük seviye eşyalarla dolu olur.
+   - **Kapalı kareler ("streç filmle sarılı", örnekteki bulutlar):** Yanındaki karede birleştirme yapılınca açılır. Altında eşya ya da boş kare çıkar.
+   - **Yığın blokları (örnekteki yıldızlı taşlar):** "Palet yığını" gibi 2–3 katlı engeller. Yanında yapılan her birleştirme bir katını kırar.
+   - **Kilitli sandık / kafes (örnekteki kilit + anahtar):** Açmak için tahtada belirli bir eşya üretilip üzerine sürüklenmesi gerekir. Bizde bu eşya "forklift anahtarı". İçinden ödül çıkar: para, 🔧 İngiliz anahtarı ya da üst seviye eşya.
+3. **Alt bar:**
+   - Ortada büyük, yuvarlak **üretici düğmesi** (bizde "bant makinesi" / "depo rafı" simgesi) ve yanında kalan üretim hakkı (örnekte 20).
+   - Her dokunuş, tahtada rastgele bir boş kareye en düşük seviye eşyayı fırlatır.
+   - Sağda **×2 güçlendirici:** bir sonraki üretim 2 seviye üst eşya verir (ileride ödüllü reklam ya da satın alma).
+
+### Kurallar
+- Eşya sürüklenir. **Aynı iki eşya** üst üste bırakılınca bir üst seviye olur; farklıysa yer değiştirirler ya da eşya boş kareye taşınır.
+- **Birden çok zincir** olur:
+  - **Ana zincir (paketleme):** Bant → Küçük paket → Koli → Büyük koli → Palet → Streçli palet → Konteyner.
+  - **Yan zincirler:** Örnekteki taşlar ve uzaylılar gibi, tahtada başta duran ve birleştirilince ödül veren eşyalar. Bizde mesela "Vida → Somun → 🔧 İngiliz anahtarı" zinciri. Son halkası İngiliz anahtarı ya da para olarak toplanır. Böylece merge bölümleri yıpranma sistemine (bölüm 9) de anahtar kazandırır.
+- **Kaybetme:** Üretim hakkı biter ve hedef tamamlanmamışsa "+10 hak" (ileride reklamla, bir kez) ya da yeniden dene.
+- **Sıkışma koruması:** Tahta tamamen dolarsa üretici çalışmaz ve oyuncuya "birleştir ya da sat" ipucu verilir. Eşyayı silme (çöp kutusu) imkânı da olur.
+
+### His
+- Birleşince küçük patlama, parıltı ve tok bir "pop" sesi. Yeni eşya hafif zıplayarak belirir.
+- Kapalı kare açılınca film yırtılma efekti.
+- Hedef eşya üst şeride kavisli bir uçuşla gider.
+- Eşyalar Kenney ya da benzeri CC0 modellerden olur, ya da basit, tombul, parlak ikonlar çizilir. Okunaklılık her şeyden önce gelir.
+
+### Bölüm tasarımı
+- Merge bölümleri (ilk sefer 11–15) kolaydan zora sıralanır:
+  - 11. bölüm: sadece ana zincir, kısa hedef (Koli → Büyük koli).
+  - 12. bölüm: kapalı kareler eklenir.
+  - 13. bölüm: yığın blokları eklenir.
+  - 14. bölüm: kilitli sandık eklenir.
+  - 15. bölüm: hepsi bir arada.
+- Her bölüm JSON'da tanımlanır: başlangıç tahtası, engeller, hedef zinciri, üretim hakkı.
+- Bot testi yapılır. Hedef kazanma oranı ilk bölümlerde %90+, 15. bölümde %65–75.

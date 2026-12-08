@@ -13,11 +13,29 @@
     "expressMul": 1.5,
     "expressBaseSec": 20,
     "expressSecPerBox": 7,
-    "layerBonus": 0.05
+    "layerBonus": 0.05,
+    "branchPriceGrowth": 1.5,
+    "idleJobShare": 0.10,
+    "idleJobMin": 100,
+    "idleJobMaxShare": 0.15
+  },
+  "wear": {
+    "repairThreshold": 30,
+    "slowSpeedMul": 0.8,
+    "slowFuelMul": 1.15,
+    "slowDelayAdd": 0.1,
+    "starWearMul": [1, 0.9, 0.8, 0.65, 0.5],
+    "repairMoneyT": 2,
+    "wrenchPerIdleLevelMin": 3,
+    "wrenchPerIdleLevelMax": 5,
+    "wrenchPerfectBonus": 2,
+    "wrenchOrderLevelChance": 0.5
   },
   "vehicles": [
     {
       "id": "van",
+      "wearPerTrip": 0,
+      "repairWrenches": 10,
       "name": "Panelvan",
       "price": 32000,
       "w": 3,
@@ -29,6 +47,8 @@
     },
     {
       "id": "lkw75",
+      "wearPerTrip": 0,
+      "repairWrenches": 20,
       "name": "7,5 t Kamyon",
       "price": 60000,
       "w": 4,
@@ -40,6 +60,8 @@
     },
     {
       "id": "lkw18",
+      "wearPerTrip": 0,
+      "repairWrenches": 30,
       "name": "18 t Kamyon",
       "price": 110000,
       "w": 5,

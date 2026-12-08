@@ -1,0 +1,15 @@
+{
+  "id": 6,
+  "type": "blast",
+  "name": "Market zinciri",
+  "w": 7,
+  "h": 9,
+  "kinds": 4,
+  "moves": 22,
+  "reward": 3300,
+  "perfectLeft": 4,
+  "heavy": false,
+  "tutorial": false,
+  "seed": 142,
+  "crates": [[0,0],[6,0],[0,4],[6,4],[2,2],[4,2],[2,6],[4,6]]
+}

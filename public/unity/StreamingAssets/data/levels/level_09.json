@@ -1,0 +1,15 @@
+{
+  "id": 9,
+  "type": "blast",
+  "name": "Kitapçı",
+  "w": 7,
+  "h": 9,
+  "kinds": 5,
+  "moves": 25,
+  "reward": 4200,
+  "perfectLeft": 4,
+  "heavy": false,
+  "tutorial": false,
+  "seed": 163,
+  "crates": [[0,1],[1,1],[2,1],[4,1],[5,1],[6,1],[1,4],[3,4],[5,4],[3,7]]
+}

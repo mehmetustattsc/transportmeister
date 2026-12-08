@@ -1,0 +1,15 @@
+{
+  "id": 7,
+  "type": "blast",
+  "name": "Elektronikçi",
+  "w": 7,
+  "h": 9,
+  "kinds": 5,
+  "moves": 24,
+  "reward": 3600,
+  "perfectLeft": 4,
+  "heavy": false,
+  "tutorial": false,
+  "seed": 149,
+  "crates": [[1,0],[3,0],[5,0],[0,3],[2,3],[4,3],[6,3],[3,6]]
+}

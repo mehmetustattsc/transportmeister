@@ -1,0 +1,15 @@
+{
+  "id": 1,
+  "type": "blast",
+  "name": "İlk koliler",
+  "w": 7,
+  "h": 9,
+  "kinds": 3,
+  "moves": 15,
+  "reward": 2000,
+  "perfectLeft": 6,
+  "heavy": false,
+  "tutorial": true,
+  "seed": 107,
+  "crates": [[2,4],[3,4],[4,4]]
+}

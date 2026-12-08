@@ -1,0 +1,15 @@
+{
+  "id": 2,
+  "type": "blast",
+  "name": "Mahalle bakkalı",
+  "w": 7,
+  "h": 9,
+  "kinds": 3,
+  "moves": 15,
+  "reward": 2200,
+  "perfectLeft": 5,
+  "heavy": false,
+  "tutorial": false,
+  "seed": 114,
+  "crates": [[1,3],[3,5],[5,3],[3,1]]
+}

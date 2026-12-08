@@ -1,0 +1,15 @@
+{
+  "id": 3,
+  "type": "blast",
+  "name": "Oyuncakçı",
+  "w": 7,
+  "h": 9,
+  "kinds": 4,
+  "moves": 18,
+  "reward": 2500,
+  "perfectLeft": 5,
+  "heavy": false,
+  "tutorial": false,
+  "seed": 121,
+  "crates": [[0,2],[2,2],[4,2],[6,2],[3,5]]
+}

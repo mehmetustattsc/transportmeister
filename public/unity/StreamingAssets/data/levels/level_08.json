@@ -1,0 +1,15 @@
+{
+  "id": 8,
+  "type": "blast",
+  "name": "Ağır yük: fabrika",
+  "w": 7,
+  "h": 9,
+  "kinds": 5,
+  "moves": 25,
+  "reward": 5000,
+  "perfectLeft": 4,
+  "heavy": true,
+  "tutorial": false,
+  "seed": 156,
+  "crates": [[0,0],[2,0],[4,0],[6,0],[1,2],[3,2],[5,2],[2,5],[4,5]]
+}

@@ -104,3 +104,26 @@ Yeni döngü kanıtlanmış "bulmaca + meta" formülünü izliyor (Chrome Valley
 - Mehmet iPhone'dan test ediyor. Dokunmatik kontrol ve dikey ekran esas alınır.
 - Tam test koşulmaz, hızlı kontrol yeterli. Sentry eklenmez.
 - Takılınca en mantıklı kararı ver, PROGRESS.md'ye not düş ve devam et.
+
+## 7. Düzeltme 1 (8 Aralık akşamı, Mehmet'in geri bildirimi)
+
+### A) Bölümler siparişe bağlı olmalı (en önemli)
+Sorun: Şu an "Sonraki teslimat" düğmesiyle araçtan, şoförden ve siparişten bağımsız, sınırsız bölüm oynanıp para kazanılabiliyor. Doğrusu şu:
+- **Bölüm sadece sipariş seçilince açılır.** Haritada bekleyen, şoförü olan bir araç seçilir → o şehrin sipariş paneli açılır → sipariş seçilir → sıradaki bulmaca bölümü (bölüm numarası ilerlemeye devam eder) → ödül yüklemesi → kamyon *bu siparişin rotasında* yola çıkar → para teslimatta yatar (eski sistemdeki gibi).
+- **Filo = enerji.** Boşta araç yoksa bölüm oynanmaz; harita "Bütün kamyonlar yolda" der ve en yakın varış süresini, hızlandır seçeneğini gösterir. Daha çok araç ve daha iyi şoför, oturum başına daha çok bölüm demek. Yönetim böylece anlam kazanır.
+- **Sipariş bölümü etkiler:**
+  - Aracın kapasitesi koli hedefini belirler.
+  - Rota ödülü belirler (km × birim).
+  - Ekspres sipariş bulmacaya süre ya da hamle bonusu ekler.
+  - Çok duraklı siparişte kolilerin durak renkleri olur, Ağır Yük'te durak kuralı geçerlidir.
+- **5 yıldızlı şoför:** Bölümü kendiliğinden çözme seçeneği verir (oyuncu isterse yine oynar). Ücretsiz değil, şoförün yüksek maaşı bunun karşılığıdır.
+- **Kaldırılacaklar:** Sınırsız "Sonraki teslimat" düğmesi ve eski "Sipariş seç → doğrudan yükleme" akışı. Ödül kartında: başka boş araç varsa "Sonraki sipariş", yoksa "Haritaya dön".
+- **İlk dakikalar akıcı olsun:** İlk teslimatlar kısa mesafeli olsun, ücretsiz hızlandırma bol olsun, ilk 3 bölümden sonra ikinci araç kolayca alınabilsin.
+
+### B) Merge, Tasty Travels tarzında olmalı
+Mevcut merge çok basit (bot her bölümü kolayca kazanıyor). Tasty Travels hissi için:
+- **Tahta:** Daha büyük ve başta dolu (örneğin 7×9). Bazı eşyalar kilitli: koli bandıyla sarılı ya da kafes içinde. Yanlarında birleştirme yapılınca açılırlar.
+- **Üreticiler:** 1–2 üretici olsun (depo rafı, bant makinesi). Her biri farklı bir eşya zinciri versin. Örnek ikinci zincir: zarf → paket → posta çuvalı.
+- **Sipariş kartları:** Üstte 2–3 sipariş kartı dursun, her biri farklı eşyalar istesin. Kart tamamlanınca koliler tepsiye uçsun.
+- **Kaybetme:** Bölüm hedefi tüm kartları bitirmek. Sınırlı üretim hakkı var, hak biterse +5 hak (ileride reklamla) ya da yeniden dene.
+- **Ödül:** Birleştirmede çıkan küçük ödüller (para, ücretsiz hızlandırma) olsun.

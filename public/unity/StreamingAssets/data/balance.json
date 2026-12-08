@@ -34,7 +34,7 @@
   "vehicles": [
     {
       "id": "van",
-      "wearPerTrip": 0,
+      "wearPerTrip": 7,
       "repairWrenches": 10,
       "name": "Panelvan",
       "price": 32000,
@@ -47,7 +47,7 @@
     },
     {
       "id": "lkw75",
-      "wearPerTrip": 0,
+      "wearPerTrip": 5,
       "repairWrenches": 20,
       "name": "7,5 t Kamyon",
       "price": 60000,
@@ -60,7 +60,7 @@
     },
     {
       "id": "lkw18",
-      "wearPerTrip": 0,
+      "wearPerTrip": 4,
       "repairWrenches": 30,
       "name": "18 t Kamyon",
       "price": 110000,

@@ -240,3 +240,83 @@ Mehmet'in örnek ekran görüntüsü: `docs/ref/merge_ornek_tasty_travels.png`. 
   - 15. bölüm: hepsi bir arada.
 - Her bölüm JSON'da tanımlanır: başlangıç tahtası, engeller, hedef zinciri, üretim hakkı.
 - Bot testi yapılır. Hedef kazanma oranı ilk bölümlerde %90+, 15. bölümde %65–75.
+
+## 11. Gece işi: Test sürümüne hazırlık (8–9 Aralık gecesi)
+
+**Hedef:** Sabah abime ve küçük test grubuna gönderilebilecek bir sürüm. Mehmet'in kuralı: ilk testlere kadar **sadece ücretsiz** kaynaklar kullanılır. Ücretli seçenekler testten sonra, gerekirse değerlendirilir. Vakit nakittir: soru sorma, karar ver, PROGRESS.md'ye not düş, devam et.
+
+### Ücretsiz kaynak kuralları
+- **Lisanslar:**
+  - Önce **CC0** (atıf gerekmez): Kenney.nl (UI Pack, Game Icons, Board Game Icons, Food Kit, Furniture Kit, Car Kit, City Kit, Particle Pack, ses paketleri), Quaternius (low-poly modeller), Poly Pizza'daki sadece CC0 işaretli modeller.
+  - Yazı tipi: Google Fonts (**OFL**). Fredoka ya da Baloo 2 indirilebilir, onaylandı.
+  - CC-BY sadece zorunluysa kullanılır ve `CREDITS.md` dosyasına atıf yazılır. Lisansı belirsiz hiçbir şey kullanılmaz.
+- **Ücretli paket yok. Yeni hesap açılmaz.**
+- Ücretsiz araçlar serbest: URP post-processing, Unity'nin kendi paketleri, DOTween (ücretsiz sürüm) gibi.
+- Her yeni varlık `CREDITS.md` dosyasına kaynak + lisans olarak yazılır.
+
+### Sıra
+
+**1. Tutarlı görsel stil ("oyuncak 3D")**
+- Tek bir palet ve tek bir yazı tipi kullanılır. Tombul, parlak, kalın hatlı görünüm.
+- **İkon üretim hattı:**
+  - Merge eşyaları ve blast taşları için Kenney/Quaternius modellerini Unity'de stüdyo ışığıyla **ikon olarak render et** (render-to-texture, aynı açı, aynı ışık, beyaz kontur). Böylece bütün eşyalar aynı tarzda olur. Bu kodla çizilmiş şekillerin yerine geçer.
+  - Uygun model yoksa aynı tarzda, gradyanlı ve parlak vektör ikon çiz.
+- **Hedef görünüm:** `docs/ref/merge_ornek_tasty_travels.png` ekranındaki okunaklılık ve tokluk.
+- **Arayüz:**
+  - Paneller, düğmeler, sayaçlar (para, anahtar, hızlandırma) ve kutlama kartları tek tarzda.
+  - Kenney UI Pack temel alınır, kendi palete boyanır.
+- **Harita:**
+  - Low-poly zemin korunur.
+  - Şehirler küçük ve sevimli bina kümeleri olur, kamyonlar gerçek küçük kamyon modeli olur.
+  - Otoyollar tabela stilinde kalır, ışık yumuşak olur.
+- **Yükleme sahnesi:** Aynı ışık ve palete getirilir.
+
+**2. His**
+- Her etkileşimde küçük animasyon ve ses: Kenney ses paketleri kullanılır, iPhone için PCM/uyumlu formatta.
+- Sayaçlar sayarak artar, ödül kartlarında parıltı olur.
+- Titreşim: tarayıcı destekliyorsa hafif. Desteklemiyorsa sessizce geçer.
+
+**3. İçerik: 50 bölüm**
+- Zorluk eğrisi testere dişi şeklinde olur: her 5 bölümde bir zor, ardından bir rahatlatıcı.
+- Bölüm dağılımı:
+  - Bölüm 1–4: açılış öğretici bölümleri, mevcut hali korunur.
+  - Blast ağırlıklı.
+  - Merge, 11'den sonra her 3–4 bölümde bir.
+  - Ağır Yük yaklaşık her 8 bölümde bir.
+- Yeni engeller kademeli açılır, her biri ilk göründüğü bölümde kısa bir ipucuyla.
+- **Bot testi:**
+  - Kolay bölümlerde %90+ kazanma, zor bölümlerde %55–70.
+  - Hiçbir bölüm bot için %45'in altında olmamalı.
+  - Sonuçlar PROGRESS.md'ye tablo olarak yazılır.
+
+**4. Test sürümü hazırlığı**
+- **Sürüm etiketi:** Ayarlar'da görünür, örneğin "Test 0.1, 9 Aralık".
+- **Ölçüm katmanı:**
+  - Olaylar kaydedilir: bölüm başladı/kazandı/kaybetti (süre, kalan hamle), teslimat, satın alma, oturum açıldı/kapandı.
+  - Olaylar şimdilik tarayıcıda yerel olarak saklanır.
+  - Ayarlar'da **"Test verisini kopyala"** düğmesi olur; JSON panoya kopyalanır, test oyuncusu bunu Mehmet'e gönderebilir.
+  - Arka uç (Supabase vb.) için kod hazır tutulur ama kapalı kalır, anahtar eklenmez.
+  - **Sentry yok.**
+- **Geri bildirim düğmesi:** Ayarlar'da "Fikrini yaz" düğmesi. Oyun içinde kısa bir form açılır; metin, sürüm ve bölüm numarasıyla birlikte panoya kopyalanır.
+- **Performans:**
+  - iPhone Safari'de akıcı olmalı.
+  - WebGL boyutu ~25 MB altında kalmalı: texture sıkıştırma, atlas, gereksiz paketlerin atılması.
+  - İlk açılış hızlı olmalı ve yükleme ekranı oyunun stilinde olmalı.
+- **Test modu araçları:** "Bölüm seç" ve "Oyunu sıfırla" Ayarlar'da kalır, ama "Test araçları" başlığı altında toplanır.
+
+**5. Son kontrol**
+- Hızlı tur: 1–12. bölümler, bir Ağır Yük, bir merge bölümü, bir Depo işi, bir tamir.
+- Kırık bir şey varsa düzelt.
+
+### Kurallar
+- Her adımdan sonra:
+  - Kod gizli `transportmeister-unity` reposuna gönderilir.
+  - Web build `transportmeister/public/unity/` altına yayınlanır.
+  - PROGRESS.md güncellenir.
+- PROGRESS.md'nin en üstüne **"Sabah özeti"** yazılır, Türkçe ve kısa:
+  - ne yapıldı,
+  - telefonda neyi denemeliyim,
+  - onayımı bekleyen kararlar,
+  - abime göndermeye hazır mı (evet/hayır, neden).
+- Mekanik kurallar ve onaylı ekonomi değiştirilmez; sadece hata düzeltilir.
+- Bağlam dolarsa ilerlemeyi PROGRESS.md'ye yaz, kaldığın yerden devam et.

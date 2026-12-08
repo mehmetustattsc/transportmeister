@@ -1,0 +1,106 @@
+# Transportmeister — Brif v2 (8 Aralık 2026)
+
+Kaynak: Mehmet'in "Transportmeister – Tasarım Temeli" dokümanı. Bu brif `docs/UNITY_PLAN.md` dosyasının yerini almaz; ana döngüyü değiştirdiği yerlerde onun önüne geçer. Kullanıcıyla her zaman Türkçe konuşulur.
+
+## 1. Ne değişti
+
+Eski döngü şuydu: sipariş seç → yükleme bulmacası → teslimat.
+Yeni döngü kanıtlanmış "bulmaca + meta" formülünü izliyor (Chrome Valley Customs, Turbo Match, Tasty Travels):
+
+**Bölüm = bir kargonun hazırlanıp yola çıkması**
+1. **Kargo hazırlama bulmacası:** Oyuncunun vaktinin çoğu burada geçer. Oyunun en parlak ve en tatmin edici kısmı burası olmalı.
+2. **Bölüm sonu yükleme:** Mevcut yükleme mekaniği olduğu gibi kalır. Kısa ve kolay, bir bulmaca değil, ödül anı: kutular kasaya "tık" diye oturur, kapı kapanır, kamyon yola çıkar.
+3. **Harita:** Kazanılan para burada görünür bir şeye dönüşür: şube, araç, şoför.
+
+**Ağır Yük bölümleri:** 5–10 bölümde bir gelir. Burada tam yükleme bulmacası oynanır ve oyunun imzası olur: Tetris şekilleri, katlar, durak sırası, sağa sola kaydırma, ekspres.
+
+**Kural:** İlk saatlerde oyun sade kalır. Oyuncu az düşünüp çok ödül görür, derinlik zamanla açılır.
+
+## 2. Kargo hazırlama bulmacaları (YENİ — prototiplenecek)
+
+İki mekanik sırayla açılır. İlk bölümler A, ardından B gelir; sonra ikisi karışık devam eder.
+
+### A) Patlat ve ortaya çıkar (blast)
+- Izgara yaklaşık 7×9. Hücrelerde renkli/şekilli yük parçaları var: bant, şişe, oyuncak, meyve kasası gibi. Taşımacılık temalı, net okunan 4–5 tür.
+- Aynı türden **en az 2 komşu** parçaya dokunulunca grup patlar. Üstteki parçalar aşağı düşer, yenileri yukarıdan gelir.
+- **Hedef:** Bazı hücrelerin arkasında karton koliler saklı. Koliye komşu bir grup patlayınca koli açığa çıkar ve "hazırlanan kutular" tepsisine uçar. Bölüm hedefi: X koliyi Y hamlede topla.
+- **Güçlendiriciler:** 5+ grup roket yapar, 7+ grup bomba, 9+ grup forklift (aynı türün hepsini toplar). Basit tutulsun, en az 2 tane.
+- **Kaybetme:** Hamle biter. Seçenekler "+5 hamle" (ileride reklamla) ya da yeniden dene. Ceza hafif olsun.
+
+### B) Birleştir ve paketle (merge)
+- Tahtada eşya basamakları var: bant → küçük paket → koli → büyük koli → palet.
+- Aynı basamaktaki iki eşya sürüklenip birleştirilince bir üst basamak olur.
+- Tahtanın kenarında bir **üretici** var (depo rafı). Dokundukça en alt basamaktan eşya verir. Dokunma hakkı bölüme göre sınırlı.
+- **Hedef:** Siparişte istenen eşyaları üret, örneğin "2 koli + 1 palet". Bitince tepsiye uçarlar.
+- Enerji sistemi yok, sadece bölüm içi limit.
+
+### Ortak kurallar
+- **Veri odaklı:** Bölümler `data/levels/*.json` dosyalarında tanımlanır (tür, ızgara, hedefler, hamle/limit, ödül). Koda gömülmez. Kolaydan zora 20 bölüm hazırlanır: 1–10 blast, 11–15 merge, 16–20 karışık. 8. ve 16. bölümler Ağır Yük olur.
+- **Bölüm ödülü:** Teslimat parası, mevcut `Economics` hesabıyla. Kusursuz bitiriş (az hamle) bonus verir.
+- **Hazırlanan kutular:** Bölüm sonunda bu kutular yükleme ekranına gelir. Normal bölümde kasaya sığacak kadar, kolay. Ağır Yük bölümünde tam bulmaca.
+- **Öğretici:** İlk blast ve ilk merge bölümünde oyun kendini oynatarak gösterir. Hedef kitle deneyimli mobil oyuncu, öğretici kısa olsun.
+
+## 3. Görsel ve his brifi
+
+**Hedef:** Chrome Valley Customs / Turbo Match kalitesi. Görsel dil şöyle:
+- Kuşbakışı, yumuşak ışıklı, oyuncak gibi 3D.
+- Parlak ve doygun renkler, kalın hatlı ve tombul objeler.
+- Tek dokunuşla oynanan kontroller.
+
+**Bulmaca ekranı:**
+- Parçalar parlak ve "şekerleme" gibi.
+- Patlayınca küçük parçacık efekti ve hafif ekran sarsıntısı. Düşerken hafif esneme (squash-stretch).
+- Kombo olunca ses perdesi yükselsin.
+- Koli açığa çıkınca tepsiye kavisli bir uçuşla gitsin, tepside "tık" diye otursun.
+
+**Yükleme ödül anı:**
+- Kutular sırayla kayarak yerine otursun.
+- Kapı kapanma animasyonu, motor sesi, kamyonun kadrajdan çıkışı.
+- Sonra para sayacı sayarak artsın.
+
+**Harita:**
+- Mevcut low-poly harita kalır.
+- Yeni şube açılınca bina "pop" diye büyüyerek belirsin.
+- Teslimatta şehrin üstünde "+€" baloncuğu çıksın.
+
+**Arayüz:**
+- Kalın yuvarlak düğmeler, basılınca içe çöksün.
+- Tek ve okunaklı bir oyun yazı tipi (ücretsiz Google Fonts lisanslı). İkon tabanlı göstergeler.
+
+**Kaynaklar ve kısıtlar:**
+- Ücretsiz CC0 paketler kullanılır (Kenney: modeller, sesler, UI). Ücretli paket satın alınmaz.
+- Parlaklık için URP post-processing kullanılır: bloom, renk düzeltme, yumuşak gölge.
+- iPhone Safari WebGL'de akıcı çalışmalı: düşük çokgen, az ışık.
+
+**Referanslar:**
+- Chrome Valley Customs: https://apps.apple.com/app/id6444042518
+- Load It!: https://apps.apple.com/mx/app/load-it/id6748239267
+
+## 4. Mimari (etkinliklere hazır)
+
+- `LevelDefinition` (JSON) + `LevelRunner` + bulmaca türüne göre modüller: `BlastPuzzle`, `MergePuzzle`, `LoadingPuzzle`. Yeni bulmaca türü eklemek yeni bir modül eklemek kadar kolay olmalı.
+- Basit bir `EventDefinition` iskeleti kurulur (henüz içerik yok): zaman aralığı, özel bölüm listesi, ödül. Örnekler: Noel pazarı teslimatları, Oktoberfest, haftalık yarış.
+- Kayıt sistemi, çevrimdışı kazanç, garaj, şoför ve şubeler aynen korunur.
+- Bütün sayılar `balance.json` ve `levels/*.json` dosyalarında tutulur.
+
+## 5. Çalışma sırası
+
+0. **Açıklar:**
+   - Bütün yerel değişiklikleri `transportmeister-unity` reposuna gönder.
+   - iPhone Safari'deki "EncodingError: Decoding failed" ses hatasını düzelt: iPhone'un çözebileceği ses formatı kullan, ses yüklenemezse oyun durmasın.
+   - Unity reposu gizli (private) olmalı. Değilse Mehmet'e söyle.
+1. **Blast prototipi:** Önce gri kutularla 10 bölüm. Web build yayınla, özet ver.
+2. **Merge prototipi:** 5 bölüm, sonra 5 karışık bölüm. Web build, özet.
+3. **Döngü bağlantısı:** Bölüm → yükleme ödül anı → harita → sonraki bölüm. Bölüm haritası ya da "Sonraki teslimat" düğmesi. Ağır Yük bölümleri. Web build, özet.
+4. **Görsel ve his geçişi:** Bölüm 3'teki brif bütün ekranlara uygulanır. Web build, özet.
+5. **Etkinlik iskeleti** (içeriksiz).
+
+## 6. Çalışma kuralları
+
+- Her adımdan sonra iki şey yapılır:
+  - Kod gizli `transportmeister-unity` reposuna gönderilir.
+  - WebGL build `transportmeister` reposunda `public/unity/` altına yayınlanır: https://mehmetustattsc.github.io/transportmeister/unity/
+- `docs/PROGRESS.md` güncel tutulur. En üstte Türkçe kısa özet olur: ne yapıldı, telefonda neyi test etmeliyim, onayımı bekleyen kararlar.
+- Mehmet iPhone'dan test ediyor. Dokunmatik kontrol ve dikey ekran esas alınır.
+- Tam test koşulmaz, hızlı kontrol yeterli. Sentry eklenmez.
+- Takılınca en mantıklı kararı ver, PROGRESS.md'ye not düş ve devam et.

@@ -176,3 +176,25 @@ Ayrıca eğitim ücreti şoförün mevcut yıldızına göre artıyor. Eğitim p
 - Araçlar büyüdükçe pahalanır (tamam). Şubeler sayıca arttıkça pahalanır (Mehmet onaylıyor). Eğitim kademeli artar ama sıçramaz.
 - Küçük bir simülasyonla kontrol et: ilk 30 dakikada oyuncu en az 2 araç ve 1 şube alabilmeli, ilk eğitimi 15. teslimat civarında yapabilmeli.
 - Yeni fiyat tablosunu PROGRESS.md'ye "Onay bekleyen kararlar" altında tablo olarak yaz. Mehmet onaylamadan büyük değişiklik yapma; küçük ayarları yapıp not düş.
+
+## 9. Yeni özellik: Araç yıpranması ve İngiliz anahtarı (ikinci para birimi)
+
+**Amaç:** "Depo işi" bölümlerinin anlamını artırmak ve oyunun tek para birimine bağlı kalmasını önlemek (Mehmet'in fikri).
+
+- **İngiliz anahtarı (🔧):**
+  - Ana kaynak "Depo işi" bölümleri: bölüm başına 3–5 anahtar, kusursuz bitirişte +2.
+  - Normal sipariş bölümleri az anahtar verir: 0–1.
+  - Paranın yanında ekranın üstünde sayaç olarak görünür.
+- **Yıpranma:**
+  - Her aracın %100'den başlayan bir durum çubuğu var.
+  - Her teslimatta durum düşer. Panelvan yaklaşık 10 teslimatta %30'a iner, büyük kamyonlar daha yavaş yıpranır.
+  - Yüksek yıldızlı şoför aracı daha az yıpratır: 5★ yarı yarıya yıpratır.
+- **Tamir:**
+  - Durum %30'un altına düşünce harita ve araç kartında "Tamir gerekli" uyarısı çıkar.
+  - Tamir anahtarla yapılır: Panelvan 10 🔧, 7,5 t 20 🔧, 18 t 30 🔧. Tamir anında olur ve durum %100'e döner.
+- **Sert ceza yok:**
+  - Tamir edilmemiş araç yine yola çıkabilir, ama yavaşlar (−%20 hız), daha çok yakıt yakar ve küçük bir gecikme riski taşır. Araç asla kullanılamaz hale gelmez.
+  - Anahtar yetmezse tamir parayla da yapılabilir, ama pahalı olur: yaklaşık 2 T. Böylece anahtar her zaman daha cazip kalır.
+- **Gösterim:** Garaj ekranında her aracın durum çubuğu. Tamir anında küçük bir efekt (kıvılcım + "yeni gibi!").
+- **Denge hedefi:** Ortalama oyuncu her 8–10 teslimatta 2–3 "Depo işi" oynayarak tamir masrafını çıkarabilsin. Bütün sayılar `balance.json` içinde tutulur: `wearPerTrip`, `repairThreshold`, `repairWrenches`, `wrenchPerIdleLevel` ve diğerleri.
+- **İleride:** Anahtar başka şeylerde de kullanılabilir: araç yükseltmesi (hız, kapasite), etkinlik ödülleri.

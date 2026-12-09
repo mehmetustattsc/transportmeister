@@ -320,3 +320,108 @@ Mehmet'in örnek ekran görüntüsü: `docs/ref/merge_ornek_tasty_travels.png`. 
   - abime göndermeye hazır mı (evet/hayır, neden).
 - Mekanik kurallar ve onaylı ekonomi değiştirilmez; sadece hata düzeltilir.
 - Bağlam dolarsa ilerlemeyi PROGRESS.md'ye yaz, kaldığın yerden devam et.
+
+## 12. Test 0.1 sonrası: Mehmet'in geri bildirimi + 7 yapay zekâ yorumu (9 Aralık sabahı)
+
+### Önce sabahki kararlar
+1. 21–50. bölümlerin yedek ödülü: öneri uygulanır.
+2. Supabase kapalı kalır.
+3. AutoPlay test sürümünde kalır, mağaza sürümünden önce kaldırılır.
+4. Pasif düğmeler soluklaştırılır.
+
+### Yorumların özeti (ChatGPT, Gemini, DeepSeek, Manus, Grok, Perplexity, Vibe, bir sohbet botu)
+- **Hepsi aynı şeyi söylüyor:** Oyunun en özgün ve en merak edilen kısmı **Ağır Yük** (Tetris tarzı kat kat yükleme + durak sırası). İmza mekaniğimiz bu ve en çok özen gösterilecek yer burası.
+- Bulmaca ile şirket birbirine **gerçekten** bağlanmalı. Bulmacadaki başarı ödemeyi ve müşteri memnuniyetini etkilemeli; yoksa "iki ayrı oyun" gibi hissedilir.
+- **Harita stratejik olmalı:** Mesafe, rota ve durak sırası kâra ve süreye etki etmeli.
+- **Şirketin sonuçları olmalı:** Maaş, yakıt, bakım ve arıza (yıpranma var), teslimat süresi, müşteri memnuniyeti.
+- **Şoförler** sadece maliyet değil, küçük karakterler olmalı: isim, yüz, uzmanlık.
+- **Şubenin anlamı:** Bölgedeki talep, depo kapasitesi ve teslimat süresi değişmeli.
+
+### A) Ağır Yük ve yükleme sahnesi: baştan, en yüksek öncelik
+Mevcut yükleme sahnesi hâlâ ilk tasarım ve oyunun geri kalanının çok gerisinde. Diğer ekranlarla **aynı görsel seviyeye** gelmeli.
+
+**Referanslar:**
+- `docs/ref/agir_yuk_gemini.png`: düzen ve fikir. Yan tarafı açık treyler, kolilerin üstünde durak etiketleri, sağda parça paleti, üstte ağırlık çubuğu.
+- `docs/ref/kamyon_oyuncak_grok.jpg`: oyuncak 3D renk ve malzeme. Hedef stil bu.
+- `docs/ref/katman_forklift_perplexity.jpg`: katların görünmesi, yarı saydam yerleştirme önizlemesi.
+- `docs/ref/konsept_genel.png`: alt sağdaki "Schwerlast" paneli. Durak listesi ✓ işaretleriyle, ağırlık göstergesi.
+
+**Görünüm:**
+- Kuşbakışı, hafif eğik kamera.
+- Kasa 3D ve oyuncak stilinde: tombul, parlak, yumuşak ışık.
+- Katlar fiziksel olarak üst üste görünür. Alt kat yarı saydamlaşır, dolu kat yeşil parlar.
+- Koliler stop renginde, üstlerinde "1 · Stuttgart" gibi küçük bir etiket olur.
+- Parça şekilleri (Tetris) ahşap sandık, koli, varil, palet görünümünde olur.
+
+**Kullanım:**
+- Parçayı sürükle-bırak. Bırakmadan önce nereye oturacağını gösteren yarı saydam **hayalet önizleme** olsun, kural ihlali varsa kırmızı görünsün.
+- Kapıdan kayma, döndürme ve yan kaydırma aynen kalır.
+
+**Yan panel:**
+- Durak listesi (1, 2, 3; şehir adı ve rengi).
+- Ağırlık / kapasite çubuğu (örnek: 28,0 t / 30,0 t).
+- Kalan parçalar.
+
+**Derinlik kuralları kademeli açılır**, her biri kendi Ağır Yük bölümünde ve "Yeni!" kartıyla:
+1. Durak sırası (var).
+2. **Ağırlık:** Ağır parça (varil, makine) alt katta olmalı. Üst katta ağır parça varsa kırmızı uyarı çıkar ve ödeme düşer.
+3. **Kırılacak eşya:** Üstüne bir şey konulamaz, en üst katta olmalı.
+4. **Soğuk zincir:** Kapıya yakın olmalı; ilk inecek ya da hızlı teslim.
+5. **Aks dengesi:** Ağırlık kasanın önüne ve arkasına dengeli dağılmalı. Gösterge yeşil, sarı, kırmızı olur.
+
+Hepsi bir arada geç bölümlerde gelir.
+
+**Yükleme kalitesi → para ve memnuniyet:** Kusursuz, dengeli ve kurallara uygun yükleme bonus ve memnuniyet yıldızı verir. Kural ihlalleri hasar riski taşır ve ödemeden düşer.
+
+**Normal bölümün kısa ödül yüklemesi** de aynı yeni sahneyi kullanır (otomatik, izlenen versiyon).
+
+### B) Patlatma bulmacası → kaydırarak eşleştirme (match-3)
+Mehmet'in hayal ettiği: Dokunup grubu patlatmak değil, **bir parçayı komşusuyla yer değiştirerek (kaydırarak) yan yana en az 3 aynı parça oluşturmak.**
+- Yatay ya da dikey **3+** dizi patlar. Eşleşme oluşturmayan kaydırma geri döner (hamle sayılmaz).
+- **Güçlendiriciler:**
+  - 4'lü dizi → roket (satır ya da sütun).
+  - L/T şekli → bomba.
+  - 5'li dizi → forklift (o renkteki her şeyi toplar).
+  - İki güçlendirici yan yana kaydırılırsa birleşik etki.
+- Mevcut hedefler, koli toplama ve engeller korunur. Bot testi yeniden yapılır ve zorluk eğrisi (testere dişi) yeniden ayarlanır.
+- **His:** Kaydırmada akıcı animasyon, geçersiz kaydırmada küçük sallanma, zincirleme düşüşlerde kombo sesi.
+
+### C) Birleştirme bulmacası → çeşitlilik
+- Bölümler ilerledikçe **birden fazla üretici** ve **birden fazla hedef ürün** gelir. Örnek ürün zincirleri:
+  - Paketleme
+  - Posta: zarf → paket → posta çuvalı
+  - Gıda: meyve kasası → sebze kasası → soğuk zincir kolisi
+  - İnşaat: vida → alet kutusu → makine parçası
+  - Elektronik: kablo → cihaz → sunucu dolabı
+- Merge bölümlerinin 3. görünüşünden itibaren 2 üretici, 6.'sından itibaren 3 üretici olur. Hedef şeridinde farklı zincirlerden 2–3 ürün istenir.
+- Her yeni zincir ve üretici ilk görünüşünde "Yeni!" kartıyla tanıtılır.
+
+### D) Bütünlük: aynı görsel dil
+- Bütün ekranlar (harita, iki bulmaca, yükleme, paneller) tek palet, tek ışık ve tek malzeme dilinde olur.
+- Harita için hedef his: `docs/ref/harita_oyuncak_vibe.jpg` ve `docs/ref/harita_oyuncak_grok.jpg`. Oyuncak gibi şehir maketleri, parlayan rotalar, sarı kamyonlar.
+
+### E) Strateji ve sonuçlar (hafif sürüm)
+- **Müşteri memnuniyeti** (0–5 yıldız, şirket geneli):
+  - Zamanında teslimat ve kaliteli yükleme yükseltir. Gecikme, eksik yük ve kural ihlali düşürür.
+  - Yüksek memnuniyet → daha iyi ve daha kârlı siparişler, VIP siparişler.
+- **Rota seçimi:** Çok duraklı siparişte oyuncu durak sırasını kendisi değiştirebilsin (sürükleyerek). Kısa rota yakıttan ve süreden kazandırır; seçilen sıra yükleme sırasını belirler. "Rota = yükleme" bağı böylece görünür olur.
+- **Şoför kartları:**
+  - İsim, basit avatar ve bir uzmanlık. Örnek uzmanlıklar: "Uzun yol" (hız +), "Dikkatli" (hasar −), "Soğuk zincir uzmanı".
+  - Kısa bir cümlelik kişilik: "Murat, 12 yıllık tır şoförü".
+- **Şube:** Açıldığı bölgede sipariş sayısını ve kalitesini artırır. Kapasitesi var: aynı anda en fazla X araç.
+
+### F) Daha sonraya (bu turda yapılmayacak)
+- Şubeden otomatik küçük teslimatlar (pasif gelir).
+- Yeni bölgeler (Hamburg, Berlin, Münih).
+- Başlangıç şehri seçimi. Buchen'den başlamak (Mehmet'in şehri) güzel bir seçenek olabilir; Mehmet karar verecek.
+- Arıza olayları.
+
+### Sıra
+0. Sabahki kararlar.
+1. A: Ağır Yük ve yükleme sahnesi. **En önemlisi**, acele etme, kaliteli olsun.
+2. B: Match-3 kaydırma.
+3. C: Merge çeşitliliği.
+4. D: Görsel bütünlük düzeltmeleri.
+5. E: Memnuniyet, rota seçimi, şoför kartları, şube etkisi.
+
+Her adımda kod gizli repoya gider, web build yayınlanır, PROGRESS.md'ye Türkçe özet yazılır. Ücretsiz kaynak kuralı (§11) aynen geçerli.

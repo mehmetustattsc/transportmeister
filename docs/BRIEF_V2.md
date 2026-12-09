@@ -615,3 +615,28 @@ Sol üstteki seviye, yuvarlak halka yerine **büyük bir yıldızın içinde** g
 - Her adımdan sonra kod gizli repoya, web build `/unity/`'ye, PROGRESS.md güncellenir.
 - Sabah için Türkçe **"Sabah özeti"** yazılır. Her adım için **önce/sonra ekran görüntüsünü** `docs/progress_shots/` klasörüne koy; Mehmet telefondan açmadan da farkı görebilsin.
 - Acele yok: bu turun ölçüsü özellik sayısı değil, his.
+
+### 9. Kaybetmenin bedeli (Mehmet'in kararı + öneriler)
+Şu an kaybetmenin hiçbir bedeli yok: +5 hamle ücretsiz, "Yeniden dene" sınırsız, sipariş kaybolmuyor. Yeni kurallar:
+
+- **Bölüm kaybedilirse sipariş gider.** Müşteri işi başka firmaya verir. Kayıp kartında bunu bir cümle anlatır: "Müşteri beklemedi, iş başka firmaya gitti."
+  - Sipariş listeden düşer, yerine yeni bir sipariş gelir.
+  - Kamyon boşta kalır; oyuncu sıradaki siparişi seçip oynar.
+  - "Yeniden dene" düğmesi siparişli bölümlerde **kalkar**. Kayıp kartında sadece "+5 hamle" (koşulları aşağıda) ve "Siparişi bırak" olur.
+  - Bölüm sırası ilerlemez: sıradaki siparişte aynı bölüm (aynı tahta tohumu) tekrar oynanır. Oyuncu bölümü atlayamaz, sadece siparişi kaybeder.
+- **+5 hamle** (merge'de +10 üretim hakkı):
+  - Günde 1 kez ücretsiz (sayaç gece yarısı sıfırlanır).
+  - Sonrası parayla: o siparişin kazancının yaklaşık %15'i, en az €150.
+  - İleride ödüllü reklamla da alınabilecek (şimdilik sadece kod kancası, reklam yok).
+  - Bölüm başına en fazla 2 kez.
+- **Memnuniyet:**
+  - Orta ya da zor siparişi kaybetmek memnuniyeti biraz düşürür.
+  - Kolay sipariş kaybında memnuniyet düşmez; ama sipariş yine gider.
+- **Kazanma serisi** (Royal Match tarzı):
+  - Art arda kazanılan siparişli bölümler bir sayaç oluşturur: 1, 2, 3+.
+  - Her seviye bir sonraki bölüme hazır bir başlangıç hediyesi verir: roket → roket + bomba → roket + bomba + forklift (merge'de karşılığı: başlangıçta ekstra üst seviye eşya).
+  - Kaybedince seri sıfırlanır. Seri rozeti bölüm başlangıç kartında ve haritada görünür.
+- **Depo işi:** Kaybedilirse ödül yok, sipariş olmadığı için gidecek bir şey de yok. "Yeniden dene" serbest. Seri etkilenmez.
+- **Ağır Yük:** Kurallar aynı. Pahalı ağır yük siparişini kaybetmek orta/zor sayılır.
+- **Can sistemi yok.** Enerjiyi filo sağlıyor.
+- **Sayılar `balance.json` içinde:** `lose.extraMovesDailyFree`, `lose.extraMovesPriceShare`, `lose.extraMovesMin`, `lose.maxExtraPerLevel`, `lose.satisfactionDrop.{easy,medium,hard}`, `streak.rewards`.

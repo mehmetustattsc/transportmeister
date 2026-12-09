@@ -500,3 +500,27 @@ Mehmet'in tercihi: fazla çocuksu/oyuncak değil. **Logistics Empire ve Grok'un 
 - **Sadece ücretsiz kaynak** (CC0 / OFL / public domain). `CREDITS.md` güncel tutulur.
 - Onaylı ekonomi ve mekanik kurallar bozulmaz.
 - Takılınca karar ver, not düş, devam et. Sentry yok, tam test yok, hızlı kontrol yeterli.
+
+## 14. Ayrı iş: Portre üretim hattı (13. bölüm bittikten SONRA, ayrı bir gece)
+
+**Donanım:** Mehmet'in PC'si dizüstü, NVIDIA GTX 1070 (8 GB). SDXL çalışır ama yavaştır; 1024 piksellik bir portre yaklaşık 30–90 saniye sürer. Bir gecede 100+ portre üretilebilir.
+
+**Kurulum:**
+- **ComfyUI:** Ücretsiz ve açık kaynak, betikle toplu üretime uygun. Alternatif: Python `diffusers`.
+- **Model:** Ticari kullanıma izin veren lisanslı bir SDXL modeli seç (örnek: SDXL base 1.0, CreativeML Open RAIL++-M). Lisansı `CREDITS.md` dosyasına yaz. Lisansı belirsiz topluluk modelleri kullanılmaz.
+
+**Tutarlılık:**
+- `art/portraits/src/` içindeki 15 portre stil referansıdır. Uygunsa IP-Adapter ile stil sabitlenir; uygun değilse sabit bir prompt ve ayar kullanılır.
+- Prompt şablonu: "Semi-realistic digital painting portrait for a mobile tycoon game, head and shoulders, front-facing, friendly confident expression, soft studio lighting from the upper left, plain soft blue-grey gradient background, square 1:1 …" + karakter tanımı.
+
+**Hedef:**
+- 60–80 yeni portre.
+- **Dağılım:** Yaş, cinsiyet ve köken dengeli olsun. Doğu Asyalı, Orta Doğulu, Latin, Afrikalı, Avrupalı ve Güney Asyalı yüzler.
+- **Kıyafetler:** Kask, kamyoncu şapkası, ikaz yeleği ya da ofis kıyafeti.
+- Bozuk çıkanlar (eller, gözler, yazı) otomatik ve elle elenir.
+
+**Çıktı:** Aynı rozet hattından geçirilir ve `portraits.json` dosyasına eklenir.
+
+**Dikkat:**
+- Unity build ile aynı anda çalıştırma; dizüstü ısınır.
+- İndirme yaklaşık 10 GB tutar; disk yerini önce kontrol et.

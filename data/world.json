@@ -8,6 +8,12 @@
    "currency": "EUR"
   },
   {
+   "id": "US",
+   "status": "planned",
+   "currency": "USD",
+   "note": "Hedef pazar. Eyalet grupları bölge olur; uzun mesafe, büyük tırlar, demiryolu ağırlıklı."
+  },
+  {
    "id": "AT",
    "status": "planned",
    "currency": "EUR"

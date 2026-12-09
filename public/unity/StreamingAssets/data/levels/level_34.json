@@ -4,8 +4,8 @@
  "name": "Saatçi",
  "w": 7,
  "h": 9,
- "kinds": 4,
- "moves": 14,
+ "kinds": 5,
+ "moves": 17,
  "reward": 5800,
  "perfectLeft": 4,
  "heavy": false,
@@ -58,6 +58,10 @@
   ],
   [
    0,
+   6
+  ],
+  [
+   6,
    6
   ]
  ]

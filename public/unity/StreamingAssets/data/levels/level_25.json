@@ -4,7 +4,7 @@
  "name": "Büyük sevkiyat",
  "w": 7,
  "h": 8,
- "taps": 26,
+ "taps": 8,
  "reward": 5600,
  "perfectLeft": 3,
  "heavy": false,
@@ -12,9 +12,12 @@
  "seed": 25,
  "x2": 1,
  "chain": [
-  4,
-  5,
-  6
+  43,
+  53
+ ],
+ "producers": [
+  "post",
+  "food"
  ],
  "start": [
   [
@@ -132,7 +135,7 @@
    3,
    7,
    "item",
-   3
+   42
   ]
  ]
 }

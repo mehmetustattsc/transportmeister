@@ -13,7 +13,13 @@
  "x2": 1,
  "chain": [
   4,
-  5
+  43,
+  63
+ ],
+ "producers": [
+  "pack",
+  "post",
+  "build"
  ],
  "start": [
   [

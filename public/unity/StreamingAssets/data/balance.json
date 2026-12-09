@@ -15,7 +15,7 @@
     "expressSecPerBox": 7,
     "layerBonus": 0.05,
     "branchPriceGrowth": 1.5,
-    "idleJobShare": 0.10,
+    "idleJobShare": 0.1,
     "idleJobMin": 100,
     "idleJobMaxShare": 0.15
   },
@@ -24,7 +24,13 @@
     "slowSpeedMul": 0.8,
     "slowFuelMul": 1.15,
     "slowDelayAdd": 0.1,
-    "starWearMul": [1, 0.9, 0.8, 0.65, 0.5],
+    "starWearMul": [
+      1,
+      0.9,
+      0.8,
+      0.65,
+      0.5
+    ],
     "repairMoneyT": 2,
     "wrenchPerIdleLevelMin": 3,
     "wrenchPerIdleLevelMax": 5,
@@ -43,7 +49,8 @@
       "layers": 2,
       "speed": 2.2,
       "fuelPerKm": 1.2,
-      "unlockAt": 0
+      "unlockAt": 0,
+      "payloadT": 1.2
     },
     {
       "id": "lkw75",
@@ -56,7 +63,8 @@
       "layers": 2,
       "speed": 1.8,
       "fuelPerKm": 1.8,
-      "unlockAt": 0
+      "unlockAt": 0,
+      "payloadT": 3.5
     },
     {
       "id": "lkw18",
@@ -69,7 +77,8 @@
       "layers": 3,
       "speed": 1.5,
       "fuelPerKm": 2.6,
-      "unlockAt": 10
+      "unlockAt": 10,
+      "payloadT": 9.5
     }
   ],
   "driverStars": {
@@ -376,5 +385,120 @@
   },
   "time": {
     "note": "speed = oyun km / gerçek saniye"
+  },
+  "loadRules": {
+    "note": "Ağır Yük derinlik kuralları (brif 12-A). Her kural kendi Ağır Yük bölümünde açılır ve sonra hep geçerli kalır. İhlal ödemeyi düşürür (yumuşak kural); durak sırası sert kuraldır.",
+    "kinds": {
+      "carton": {
+        "name": "Koli",
+        "weight": 0.8
+      },
+      "crate": {
+        "name": "Ahşap sandık",
+        "weight": 1.1
+      },
+      "barrel": {
+        "name": "Varil",
+        "weight": 1.8,
+        "heavy": true
+      },
+      "machine": {
+        "name": "Makine",
+        "weight": 2.2,
+        "heavy": true
+      },
+      "fragile": {
+        "name": "Kırılacak eşya",
+        "weight": 0.6,
+        "fragile": true
+      },
+      "cold": {
+        "name": "Soğuk zincir",
+        "weight": 0.9,
+        "cold": true
+      }
+    },
+    "rulesFrom": {
+      "weight": 16,
+      "fragile": 24,
+      "cold": 32,
+      "axle": 40
+    },
+    "fillT": 0.9,
+    "coldRows": 2,
+    "axleGreen": 0.12,
+    "axleYellow": 0.22,
+    "penaltyPerBreak": 0.08,
+    "maxPenalty": 0.35,
+    "cleanBonus": 1.05
+  },
+  "guide": {
+    "portrait": "portrait_014",
+    "name": "Lena",
+    "role": "Operasyon şefi"
+  },
+  "merge": {
+    "note": "Merge ürün zincirleri (brif 12-C). Her zincirin bir üreticisi var; base = en alt eşyanın kodu, items alttan üste. Bölüm dosyasındaki \"producers\" hangi üreticilerin açık olduğunu, \"chain\" hedef eşyaları söyler.",
+    "chains": [
+      {
+        "id": "pack",
+        "name": "Paketleme",
+        "base": 1,
+        "color": "#ffc93c",
+        "items": [
+          "Bant",
+          "Küçük paket",
+          "Koli",
+          "Büyük koli",
+          "Palet",
+          "Streçli palet",
+          "Konteyner"
+        ]
+      },
+      {
+        "id": "post",
+        "name": "Posta",
+        "base": 41,
+        "color": "#f2c230",
+        "items": [
+          "Zarf",
+          "Paket",
+          "Posta çuvalı"
+        ]
+      },
+      {
+        "id": "food",
+        "name": "Gıda",
+        "base": 51,
+        "color": "#5cc46a",
+        "items": [
+          "Meyve kasası",
+          "Sebze kasası",
+          "Soğuk zincir kolisi"
+        ]
+      },
+      {
+        "id": "build",
+        "name": "İnşaat",
+        "base": 61,
+        "color": "#ff8a3d",
+        "items": [
+          "Vida",
+          "Alet kutusu",
+          "Makine parçası"
+        ]
+      },
+      {
+        "id": "elec",
+        "name": "Elektronik",
+        "base": 71,
+        "color": "#4a90f0",
+        "items": [
+          "Kablo",
+          "Cihaz",
+          "Sunucu dolabı"
+        ]
+      }
+    ]
   }
 }

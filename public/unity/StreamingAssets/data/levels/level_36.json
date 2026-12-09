@@ -4,7 +4,7 @@
  "name": "Sakin vardiya",
  "w": 7,
  "h": 8,
- "taps": 11,
+ "taps": 8,
  "reward": 6000,
  "perfectLeft": 3,
  "heavy": false,
@@ -12,8 +12,13 @@
  "seed": 36,
  "x2": 1,
  "chain": [
-  4,
-  5
+  43,
+  73
+ ],
+ "producers": [
+  "pack",
+  "post",
+  "elec"
  ],
  "start": [
   [

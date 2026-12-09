@@ -4,7 +4,7 @@
  "name": "Streç labirenti",
  "w": 7,
  "h": 8,
- "taps": 28,
+ "taps": 12,
  "reward": 6300,
  "perfectLeft": 3,
  "heavy": false,
@@ -12,9 +12,14 @@
  "seed": 39,
  "x2": 1,
  "chain": [
-  4,
-  5,
-  6
+  43,
+  53,
+  63
+ ],
+ "producers": [
+  "post",
+  "food",
+  "build"
  ],
  "start": [
   [

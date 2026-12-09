@@ -4,7 +4,7 @@
  "name": "Kilitli sandık",
  "w": 7,
  "h": 8,
- "taps": 14,
+ "taps": 10,
  "reward": 4500,
  "perfectLeft": 3,
  "heavy": false,
@@ -13,7 +13,11 @@
  "x2": 1,
  "chain": [
   4,
-  5
+  53
+ ],
+ "producers": [
+  "pack",
+  "food"
  ],
  "start": [
   [

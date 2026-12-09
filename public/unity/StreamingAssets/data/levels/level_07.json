@@ -4,8 +4,8 @@
  "name": "Elektronikçi",
  "w": 7,
  "h": 9,
- "kinds": 4,
- "moves": 15,
+ "kinds": 5,
+ "moves": 20,
  "reward": 3600,
  "perfectLeft": 4,
  "heavy": false,
@@ -33,6 +33,10 @@
    3
   ],
   [
+   3,
+   4
+  ],
+  [
    5,
    3
   ],
@@ -46,6 +50,10 @@
   ],
   [
    4,
+   6
+  ],
+  [
+   6,
    6
   ]
  ]

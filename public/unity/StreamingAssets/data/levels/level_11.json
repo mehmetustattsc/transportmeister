@@ -15,6 +15,9 @@
   3,
   4
  ],
+ "producers": [
+  "pack"
+ ],
  "start": [
   [
    1,

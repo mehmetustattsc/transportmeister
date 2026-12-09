@@ -4,7 +4,7 @@
  "name": "Ara depo",
  "w": 7,
  "h": 8,
- "taps": 14,
+ "taps": 12,
  "reward": 5700,
  "perfectLeft": 3,
  "heavy": false,
@@ -12,9 +12,14 @@
  "seed": 33,
  "x2": 1,
  "chain": [
-  3,
-  4,
-  5
+  53,
+  63,
+  73
+ ],
+ "producers": [
+  "food",
+  "build",
+  "elec"
  ],
  "start": [
   [

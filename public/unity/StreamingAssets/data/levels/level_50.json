@@ -4,7 +4,7 @@
  "name": "Yıl sonu sevkiyatı",
  "w": 7,
  "h": 8,
- "taps": 27,
+ "taps": 35,
  "reward": 8500,
  "perfectLeft": 3,
  "heavy": false,
@@ -12,9 +12,14 @@
  "seed": 50,
  "x2": 1,
  "chain": [
-  4,
-  5,
-  6
+  6,
+  63,
+  73
+ ],
+ "producers": [
+  "pack",
+  "build",
+  "elec"
  ],
  "start": [
   [

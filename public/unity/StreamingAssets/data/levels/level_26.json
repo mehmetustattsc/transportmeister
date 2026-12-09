@@ -4,8 +4,8 @@
  "name": "Balıkçı",
  "w": 7,
  "h": 9,
- "kinds": 4,
- "moves": 13,
+ "kinds": 5,
+ "moves": 16,
  "reward": 5000,
  "perfectLeft": 5,
  "heavy": false,
@@ -46,6 +46,10 @@
   ],
   [
    2,
+   6
+  ],
+  [
+   4,
    6
   ]
  ]

@@ -4,7 +4,7 @@
  "name": "Çifte sandık",
  "w": 7,
  "h": 8,
- "taps": 13,
+ "taps": 21,
  "reward": 6700,
  "perfectLeft": 3,
  "heavy": false,
@@ -12,8 +12,14 @@
  "seed": 43,
  "x2": 1,
  "chain": [
-  4,
-  5
+  5,
+  53,
+  73
+ ],
+ "producers": [
+  "pack",
+  "food",
+  "elec"
  ],
  "start": [
   [

@@ -5,7 +5,7 @@
  "w": 7,
  "h": 9,
  "kinds": 4,
- "moves": 18,
+ "moves": 12,
  "reward": 7800,
  "perfectLeft": 4,
  "heavy": true,
@@ -62,6 +62,10 @@
   ],
   [
    5,
+   1
+  ],
+  [
+   6,
    1
   ]
  ]

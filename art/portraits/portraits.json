@@ -11,7 +11,9 @@
    "id": "portrait_001",
    "desc": "Erkek, 30'lar, gözlük, lacivert blazer, beyaz gömlek",
    "gender": "m",
-   "guide": false
+   "guide": false,
+   "founder": true,
+   "note": "Mehmet (oyunun yapımcısı). Easter egg: kurucu/patron portresi; oyuncu albümünde ilk sırada; ilk şoför 'Sen (patron)' için varsayılan."
   },
   {
    "id": "portrait_002",

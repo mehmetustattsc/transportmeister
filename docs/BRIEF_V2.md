@@ -425,3 +425,78 @@ Mehmet'in hayal ettiği: Dokunup grubu patlatmak değil, **bir parçayı komşus
 5. E: Memnuniyet, rota seçimi, şoför kartları, şube etkisi.
 
 Her adımda kod gizli repoya gider, web build yayınlanır, PROGRESS.md'ye Türkçe özet yazılır. Ücretsiz kaynak kuralı (§11) aynen geçerli.
+
+## 13. Ana brif: 9 Aralık akşamı (12. bölümün yerine geçen sıralama)
+
+12. bölüm henüz uygulanmadı. Bu bölüm 12'yi kapsar ve sırasını belirler. 12'deki A–E maddelerinin ayrıntıları geçerlidir; burada sadece neyin değiştiği ve neyin eklendiği yazılıdır.
+
+### Vizyon (her kararda göz önünde tutulacak)
+Bu sürüm sadece başlangıç. Sırayla şunlar gelecek:
+- Bütün Almanya, bölge bölge açılarak.
+- Başka ülkeler. **Asıl hedef pazar ABD.** Ülkeler arası para transferi limitli ve kesintili olacak.
+- Tren, gemi, uçak, şehir içi motorlu kurye.
+- Mini oyunlar ve etkinlikler.
+
+**Kural:** Ülke, bölge, şehir, bağlantı, taşıma modu, araç, ürün zinciri, etkinlik ve portre **veri dosyasından** okunur, koda gömülmez. Yeni bir ülke ya da mod eklemek kod yazmak değil, veri eklemek olmalı.
+
+### Yeni veri ve varlıklar (transportmeister reposunda, hazır)
+- `data/map_de_full.json`: 6 bölge (Güneybatı, Ren-Main, Ren-Ruhr, Bavyera, Kuzey, Doğu), 65 şehir, 93 otoyol bağlantısı.
+  - Her şehrin büyüklüğü ve hub'ları var: rail, sea, river, air.
+  - Bölge açılış bilgisi: `startable` ya da `unlock: {level, price}`.
+  - Önizleme: `docs/ref/harita_de_bolgeler_onizleme.png`. Üretici: `tools/build_de_map.py`.
+- `data/world.json`: ülkeler (DE aktif; US hedef pazar; AT, NL, PL, FR, TR planlı), transfer kuralları, taşıma modları (road aktif; courier, rail, sea, air planlı).
+- `art/portraits/`: Mehmet'in ürettiği 15 boyalı portre (kaynak + yuvarlak rozet) ve `portraits.json`.
+  - `portrait_001` = **Mehmet (kurucu)**. Easter egg: oyuncu albümünde ilk sırada, "Sen (patron)" için varsayılan yüz.
+  - `portrait_014` = **rehber karakter**: lacivert blazer + ikaz yeleği, sevkiyat şefi.
+- `art/avatars/` + `tools/avatar_gen.py`: kendi çizdiğimiz düz avatarlar (24 oyuncu, 96 şoför). **Sadece yedek.** Portre havuzu yetmezse kullanılır, asıl görsel portrelerdir.
+
+### Görsel yön düzeltmesi
+Mehmet'in tercihi: fazla çocuksu/oyuncak değil. **Logistics Empire ve Grok'un kamyon görseli çizgisinde**, yani yarı gerçekçi ve stilize bir görünüm, sıcak ışık. Ücretsiz kaynaklarla bu çizgiye olabildiğince yaklaş. Ücretli paket yok (kural aynen geçerli).
+- Referanslar: `docs/ref/kamyon_oyuncak_grok.jpg`, `docs/ref/harita_oyuncak_grok.jpg`, `docs/ref/agir_yuk_gemini.png`.
+- Vibe'ın görselleri referans **değil**.
+- Portrelerin tarzı (yarı gerçekçi boya) arayüzün kalite çıtasıdır.
+
+### Sıra (bu gece)
+0. **Hazırlık:**
+   - 12. bölümün başındaki dört karar uygulanır.
+   - Bu repodan `data/map_de_full.json`, `data/world.json` ve `art/portraits/` Unity projesine alınır.
+1. **Ağır Yük ve yükleme sahnesi:** 12-A'nın tamamı, en yüksek öncelik, acele yok, kalite.
+2. **Kaydırarak eşleştirme (match-3):** 12-B.
+3. **Merge çeşitliliği:** 12-C (çoklu üretici, çoklu ürün zinciri).
+4. **Oyuncu profili ve seviye:**
+   - **İlk açılış:** Oyuncu portre albümünden kendine bir yüz seçer (kurucu portresi ilk sırada) ve bir kullanıcı/şirket adı yazar. Ayarlar'dan sonradan değiştirilebilir.
+   - **Sol üst köşe:** Yuvarlak portre, kullanıcı adı ve **seviye rozeti** (seviye numarası + ilerleme halkası). Dokununca profil kartı açılır: şirket adı, seviye, toplam teslimat, filo, şube, memnuniyet.
+   - **Oyuncu seviyesi (XP):**
+     - Kazanılan bölüm, teslimat, kusursuz yükleme ve yeni şube XP verir.
+     - Seviye atlayınca kutlama ve küçük ödül (para / 🔧 / hızlandırma) verilir.
+     - Seviye bölge açılışını (`unlock.level`) ve yeni araç/ürün zincirlerini açar. Eğri `balance.json` içinde tanımlanır.
+   - **Rehber karakter (portrait_014):** Açılış bölümlerinde ve her "Yeni!" kartında konuşma balonuyla görünür. Adı Almanca ve uluslararası okunur olsun, örneğin "Lena". Bir ara oyuncu sohbetinde Logistics Empire'daki COO rehberi örnek gösterildi.
+   - **Şoförler:** Portre havuzundan yüz, isim, uzmanlık ve tek cümlelik kişilik alır (12-E). Aynı anda iki şoför aynı yüzü almasın; havuz biterse tekrar serbest.
+5. **Bölgeli Almanya haritası** (prototip haritanın yerine):
+   - **Ülke ana hattı:** `map_de_full.json` içindeki ana hat kaba. Natural Earth (public domain) verisinden gerçek Almanya sınırı al, bölge alanlarını şehirlerin Voronoi hücrelerinden (ana hatta kırpılmış) üret.
+   - **Başlangıç:** Oyuncu 3 bölgeden birini seçer: Güneybatı, Ren-Main ya da Ren-Ruhr. Merkez, o bölgenin en büyük şehri olur. Açılış öğretici bölümleri aynen kalır.
+   - **Kilitli bölgeler:** Gri ve sisli görünür. Üzerine dokununca kartta "Seviye X'te ya da €Y ile aç" yazar.
+   - **Bölgeler arası siparişler:** İki bölgede şube varsa açılır. Uzun yol ve yüksek kâr, ama büyük araç ister.
+   - **Harita kontrolü:** Yakınlaştırma ve kaydırma (iki parmak) olur. Şehir adları yakınlığa göre gizlenip açılır. Mobilde akıcı kalmalı.
+   - **Kayıt:** Eski kayıtlar bozulmasın. Mevcut 5 şehir zaten Güneybatı ve Ren-Main'de; eski oyunu Güneybatı başlangıcı olarak taşı.
+6. **Strateji katmanı:** 12-E (memnuniyet, rota sırasını oyuncunun değiştirmesi, şube kapasitesi).
+7. **Görsel bütünlük:** Bütün ekranlar yukarıdaki görsel yöne göre tek dilde olur.
+
+### Sonraki aşamalar (bu gece YAPILMAYACAK; mimari bunlara hazır olsun)
+- **Son kilometre:** Büyük tır şehir merkezine giremez. Yükü şehir dışındaki depoya bırakır, panelvan ya da şehir içi motorlu kurye son teslimatı yapar. Küçük araçlar böylece oyunun sonuna kadar anlamlı kalır.
+- **Yeni modlar ve ülkeler:**
+  - Tren, gemi ve uçak hub'ları zaten veride var.
+  - Yeni ülkeler: önce komşular, sonra ABD (eyalet grupları bölge olur).
+  - Ülkeler arası para transferi `world.json`'daki kurala göre.
+- Şubeden otomatik küçük teslimatlar (pasif gelir), etkinlikler, mini oyunlar, arıza olayları.
+- **Portre havuzunu 60–80'e çıkarmak:** Mehmet'in PC'sinde yerel görsel model (ekran kartı uygunsa) ya da aynı tarifle elle üretim.
+
+### Kurallar (aynen)
+- Her adımdan sonra:
+  - Kod gizli `transportmeister-unity` reposuna gönderilir.
+  - Web build `public/unity/` altına yayınlanır.
+  - `PROGRESS.md` güncellenir.
+- Sabah için en üste Türkçe **"Sabah özeti"** yazılır: ne yapıldı, telefonda ne denenecek, onay bekleyen kararlar.
+- **Sadece ücretsiz kaynak** (CC0 / OFL / public domain). `CREDITS.md` güncel tutulur.
+- Onaylı ekonomi ve mekanik kurallar bozulmaz.
+- Takılınca karar ver, not düş, devam et. Sentry yok, tam test yok, hızlı kontrol yeterli.

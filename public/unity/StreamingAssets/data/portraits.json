@@ -92,6 +92,14 @@
    "desc": "Kadın, 30'lar, dalgalı siyah saç, lacivert blazer + ikaz yeleği (rehber karakter)",
    "gender": "f",
    "guide": true
+  },
+  {
+   "id": "portrait_015",
+   "desc": "Erkek, 30'lar, kısa saç, sakal, siyah yarım fermuarlı üst, araba simgesi",
+   "gender": "m",
+   "guide": false,
+   "special": "Mehmet'in kuzeni",
+   "note": "Önerilen rol: garaj tamircisi / tamir ekranının yüzü (araba simgeli kıyafet). Orijinaldeki işletme adı yazısı kaldırıldı."
   }
  ]
 }

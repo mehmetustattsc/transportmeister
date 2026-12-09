@@ -459,7 +459,7 @@
         "id": "post",
         "name": "Posta",
         "base": 41,
-        "color": "#f2c230",
+        "color": "#e0483c",
         "items": [
           "Zarf",
           "Paket",
@@ -499,6 +499,92 @@
           "Sunucu dolabı"
         ]
       }
+    ]
+  },
+  "profile": {
+    "note": "Oyuncu seviyesi (brif 13-4). XP: kazanılan bölüm, teslimat, kusursuz yükleme, şube. Seviye L→L+1 için gereken XP = base + step × (L−1). Seviye atlayınca para (moneyPerLevel × yeni seviye) ve her wrenchEvery seviyede anahtar. Bölgeler map_de_full.json unlock.level ile açılır.",
+    "xp": {
+      "levelWin": 60,
+      "perfectLevel": 10,
+      "delivery": 20,
+      "perfectLoad": 15,
+      "branch": 120
+    },
+    "curve": {
+      "base": 100,
+      "step": 40,
+      "max": 60
+    },
+    "levelUp": {
+      "moneyPerLevel": 300,
+      "wrenches": 2,
+      "wrenchEvery": 2
+    }
+  },
+  "driverNamesF": [
+    "Ayşe",
+    "Elif",
+    "Anna",
+    "Fatma",
+    "Sophie",
+    "Zeynep",
+    "Hannah",
+    "Mia",
+    "Selin",
+    "Katarina"
+  ],
+  "driverNamesM": [
+    "Jonas",
+    "Lukas",
+    "Stefan",
+    "Murat",
+    "Dimitri",
+    "Tobias",
+    "Kerem",
+    "Ahmet",
+    "Paul",
+    "Marek",
+    "Emre",
+    "Felix"
+  ],
+  "driverTraits": {
+    "note": "Şoför kartı (brif 13-4/12-E): uzmanlık küçük bir etki verir (strateji katmanında uygulanır), kişilik süs.",
+    "specs": [
+      {
+        "id": "long",
+        "name": "Uzun yol",
+        "text": "150 km üstü yolda %8 az yakıt"
+      },
+      {
+        "id": "city",
+        "name": "Şehir içi",
+        "text": "80 km altı yolda %10 hızlı"
+      },
+      {
+        "id": "careful",
+        "name": "Dikkatli",
+        "text": "Araç yarı yarıya az yıpranır"
+      },
+      {
+        "id": "express",
+        "name": "Ekspres",
+        "text": "Ekspres siparişte süre %10 kısa"
+      },
+      {
+        "id": "heavy",
+        "name": "Ağır yük",
+        "text": "Büyük araçta %5 fazla ödeme"
+      }
+    ],
+    "moods": [
+      "Neşeli",
+      "Sakin",
+      "Titiz",
+      "Konuşkan",
+      "Sessiz",
+      "Dakik",
+      "Şakacı",
+      "Sabırlı"
     ]
   }
 }

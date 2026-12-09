@@ -1,0 +1,59 @@
+{
+ "id": 46,
+ "type": "merge",
+ "name": "Yükleme rampası",
+ "w": 7,
+ "h": 8,
+ "taps": 11,
+ "reward": 7000,
+ "perfectLeft": 3,
+ "heavy": false,
+ "tutorial": false,
+ "seed": 46,
+ "x2": 1,
+ "chain": [
+  4,
+  5
+ ],
+ "start": [
+  [
+   2,
+   4,
+   2
+  ],
+  [
+   4,
+   4,
+   2
+  ],
+  [
+   3,
+   2,
+   1
+  ],
+  [
+   1,
+   0,
+   11
+  ],
+  [
+   5,
+   0,
+   21
+  ],
+  [
+   0,
+   5,
+   12
+  ]
+ ],
+ "wrap": [],
+ "stacks": [
+  [
+   6,
+   7,
+   2
+  ]
+ ],
+ "chests": []
+}

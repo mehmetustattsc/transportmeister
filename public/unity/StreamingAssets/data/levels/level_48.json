@@ -1,0 +1,52 @@
+{
+ "id": 48,
+ "type": "blast",
+ "name": "Ağır yük: rüzgâr türbini",
+ "w": 7,
+ "h": 9,
+ "kinds": 4,
+ "moves": 13,
+ "reward": 10100,
+ "perfectLeft": 4,
+ "heavy": true,
+ "tutorial": false,
+ "seed": 436,
+ "crates": [
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   2
+  ]
+ ]
+}

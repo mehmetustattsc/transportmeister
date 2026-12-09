@@ -586,5 +586,44 @@
       "Şakacı",
       "Sabırlı"
     ]
+  },
+  "regions": {
+    "note": "Bölgeli harita (brif 13-5). Bölge tanımları map_de_full.json içinde. Seçilmeyen başlangıç bölgeleri otherStart seviyesinde ya da fiyatıyla açılır. Bölgeler arası sipariş: iki bölgede de şube + taşıma kapasitesi en az interRegionPayloadT ton olan araç.",
+    "startHq": {
+      "SW": "HN",
+      "RM": "DA",
+      "NRW": "W"
+    },
+    "otherStartLevel": 5,
+    "otherStartPrice": 60000,
+    "interRegionPayloadT": 3.5
+  },
+  "strategy": {
+    "note": "Strateji katmanı (brif 12-E). Memnuniyet 0–5 (şirket geneli): her teslimatta puan = base + kusursuz − gecikme − eksik yük − kural ihlali, ortalamaya weight kadar yaklaşır. Yeni siparişin ücreti ×(1 + (memnuniyet − 3) × payPerStar); vipFrom üstünde vipChance olasılıkla VIP sipariş ×vipMul. Şube aynı anda en fazla branchCapacity araç gönderir (merkez hqCapacity).",
+    "satisfaction": {
+      "start": 3.0,
+      "weight": 0.2,
+      "base": 4.0,
+      "perfect": 1.0,
+      "delay": 1.5,
+      "missingPerShare": 4.0,
+      "perBreak": 0.7,
+      "payPerStar": 0.04,
+      "vipFrom": 4.5,
+      "vipChance": 0.2,
+      "vipMul": 1.25
+    },
+    "branchCapacity": 3,
+    "hqCapacity": 4,
+    "specs": {
+      "longKm": 150,
+      "longFuel": 0.92,
+      "cityKm": 80,
+      "citySpeed": 1.1,
+      "carefulWear": 0.5,
+      "expressTime": 0.9,
+      "heavyPay": 1.05,
+      "heavyPayloadT": 3.5
+    }
   }
 }

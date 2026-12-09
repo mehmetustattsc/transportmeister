@@ -13,7 +13,8 @@
    "gender": "m",
    "guide": false,
    "founder": true,
-   "note": "Mehmet (oyunun yapımcısı). Easter egg: kurucu/patron portresi; oyuncu albümünde ilk sırada; ilk şoför 'Sen (patron)' için varsayılan."
+   "note": "Mehmet (oyunun yapımcısı). Easter egg: kurucu/patron portresi; oyuncu albümünde ilk sırada; ilk şoför 'Sen (patron)' için varsayılan.",
+   "reserved": true
   },
   {
    "id": "portrait_002",
@@ -91,7 +92,8 @@
    "id": "portrait_014",
    "desc": "Kadın, 30'lar, dalgalı siyah saç, lacivert blazer + ikaz yeleği (rehber karakter)",
    "gender": "f",
-   "guide": true
+   "guide": true,
+   "reserved": true
   },
   {
    "id": "portrait_015",
@@ -99,7 +101,17 @@
    "gender": "m",
    "guide": false,
    "special": "Mehmet'in kuzeni",
-   "note": "Önerilen rol: garaj tamircisi / tamir ekranının yüzü (araba simgeli kıyafet). Orijinaldeki işletme adı yazısı kaldırıldı."
+   "note": "Önerilen rol: garaj tamircisi / tamir ekranının yüzü (araba simgeli kıyafet). Orijinaldeki işletme adı yazısı kaldırıldı.",
+   "reserved": true
+  },
+  {
+   "id": "portrait_016",
+   "desc": "Erkek, 40'lar, kıvırcık saç, kalın siyah gözlük, kır sakal, kırmızı ekose gömlek",
+   "gender": "m",
+   "guide": false,
+   "special": "Mehmet'in abisi",
+   "note": "Önerilen rol: kurucu ortak / planlama şefi — ilk yeni bölge açılışında ve bölgeler arası siparişlerde konuşan ikinci rehber. Şoför havuzuna rastgele verilmez.",
+   "reserved": true
   }
  ]
 }

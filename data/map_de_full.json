@@ -1,0 +1,1666 @@
+{
+ "schema": 1,
+ "country": {
+  "id": "DE",
+  "name": {
+   "tr": "Almanya",
+   "de": "Deutschland",
+   "en": "Germany"
+  },
+  "currency": "EUR",
+  "outline": [
+   [
+    8.9,
+    54.9
+   ],
+   [
+    9.6,
+    54.8
+   ],
+   [
+    11.0,
+    54.0
+   ],
+   [
+    12.3,
+    54.5
+   ],
+   [
+    14.2,
+    53.9
+   ],
+   [
+    14.4,
+    53.3
+   ],
+   [
+    14.1,
+    52.8
+   ],
+   [
+    14.6,
+    52.6
+   ],
+   [
+    14.7,
+    51.6
+   ],
+   [
+    15.0,
+    51.1
+   ],
+   [
+    14.3,
+    51.0
+   ],
+   [
+    12.1,
+    50.3
+   ],
+   [
+    12.5,
+    49.9
+   ],
+   [
+    13.8,
+    48.8
+   ],
+   [
+    13.0,
+    48.3
+   ],
+   [
+    13.0,
+    47.5
+   ],
+   [
+    12.2,
+    47.7
+   ],
+   [
+    10.9,
+    47.5
+   ],
+   [
+    9.6,
+    47.5
+   ],
+   [
+    8.6,
+    47.6
+   ],
+   [
+    7.6,
+    47.6
+   ],
+   [
+    7.6,
+    48.1
+   ],
+   [
+    8.2,
+    48.98
+   ],
+   [
+    6.4,
+    49.2
+   ],
+   [
+    6.4,
+    49.8
+   ],
+   [
+    6.1,
+    50.1
+   ],
+   [
+    6.0,
+    50.8
+   ],
+   [
+    5.9,
+    51.1
+   ],
+   [
+    6.2,
+    51.9
+   ],
+   [
+    7.0,
+    52.2
+   ],
+   [
+    7.1,
+    53.3
+   ],
+   [
+    7.2,
+    53.7
+   ],
+   [
+    8.0,
+    53.6
+   ],
+   [
+    8.7,
+    53.9
+   ]
+  ],
+  "attribution": "Şehir koordinatları ve otoyol adları kamuya açık bilgiler; km değerleri yaklaşık (kuş uçuşu × 1,22). Harita verisi eklenirse: © OpenStreetMap katkıcıları."
+ },
+ "regions": [
+  {
+   "id": "SW",
+   "name": {
+    "tr": "Güneybatı",
+    "de": "Südwest",
+    "en": "Southwest"
+   },
+   "states": "Baden-Württemberg",
+   "color": "#f2b134",
+   "startable": true,
+   "unlock": {
+    "level": 0,
+    "price": 0
+   }
+  },
+  {
+   "id": "RM",
+   "name": {
+    "tr": "Ren-Main",
+    "de": "Rhein-Main",
+    "en": "Rhine-Main"
+   },
+   "states": "Hessen · Rheinland-Pfalz · Saarland",
+   "color": "#4f9be0",
+   "startable": true,
+   "unlock": {
+    "level": 0,
+    "price": 0
+   }
+  },
+  {
+   "id": "NRW",
+   "name": {
+    "tr": "Ren-Ruhr",
+    "de": "Rhein-Ruhr",
+    "en": "Rhine-Ruhr"
+   },
+   "states": "Nordrhein-Westfalen",
+   "color": "#e0624f",
+   "startable": true,
+   "unlock": {
+    "level": 0,
+    "price": 0
+   }
+  },
+  {
+   "id": "BY",
+   "name": {
+    "tr": "Bavyera",
+    "de": "Bayern",
+    "en": "Bavaria"
+   },
+   "states": "Bayern",
+   "color": "#5fbf6b",
+   "startable": false,
+   "unlock": {
+    "level": 8,
+    "price": 150000
+   }
+  },
+  {
+   "id": "N",
+   "name": {
+    "tr": "Kuzey",
+    "de": "Nord",
+    "en": "North"
+   },
+   "states": "Hamburg · Bremen · Niedersachsen · Schleswig-Holstein",
+   "color": "#7d6be0",
+   "startable": false,
+   "unlock": {
+    "level": 14,
+    "price": 300000
+   }
+  },
+  {
+   "id": "O",
+   "name": {
+    "tr": "Doğu",
+    "de": "Ost",
+    "en": "East"
+   },
+   "states": "Berlin · Brandenburg · Sachsen · Sachsen-Anhalt · Thüringen · Mecklenburg-Vorpommern",
+   "color": "#2fb5a8",
+   "startable": false,
+   "unlock": {
+    "level": 20,
+    "price": 500000
+   }
+  }
+ ],
+ "cities": [
+  {
+   "id": "S",
+   "name": "Stuttgart",
+   "region": "SW",
+   "lat": 48.776,
+   "lon": 9.183,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail",
+    "air"
+   ]
+  },
+  {
+   "id": "MA",
+   "name": "Mannheim",
+   "region": "SW",
+   "lat": 49.488,
+   "lon": 8.466,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail",
+    "river"
+   ]
+  },
+  {
+   "id": "KA",
+   "name": "Karlsruhe",
+   "region": "SW",
+   "lat": 49.007,
+   "lon": 8.404,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail",
+    "river"
+   ]
+  },
+  {
+   "id": "HN",
+   "name": "Heilbronn",
+   "region": "SW",
+   "lat": 49.142,
+   "lon": 9.219,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "FR",
+   "name": "Freiburg",
+   "region": "SW",
+   "lat": 47.999,
+   "lon": 7.842,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail"
+   ]
+  },
+  {
+   "id": "UL",
+   "name": "Ulm",
+   "region": "SW",
+   "lat": 48.401,
+   "lon": 9.988,
+   "size": 1,
+   "hubs": [
+    "road",
+    "rail"
+   ]
+  },
+  {
+   "id": "HD",
+   "name": "Heidelberg",
+   "region": "SW",
+   "lat": 49.398,
+   "lon": 8.672,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "PF",
+   "name": "Pforzheim",
+   "region": "SW",
+   "lat": 48.892,
+   "lon": 8.694,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "RT",
+   "name": "Reutlingen",
+   "region": "SW",
+   "lat": 48.491,
+   "lon": 9.211,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "KN",
+   "name": "Konstanz",
+   "region": "SW",
+   "lat": 47.66,
+   "lon": 9.175,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "M",
+   "name": "München",
+   "region": "BY",
+   "lat": 48.137,
+   "lon": 11.576,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail",
+    "air"
+   ]
+  },
+  {
+   "id": "N",
+   "name": "Nürnberg",
+   "region": "BY",
+   "lat": 49.452,
+   "lon": 11.077,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "Augsburg",
+   "region": "BY",
+   "lat": 48.366,
+   "lon": 10.898,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail"
+   ]
+  },
+  {
+   "id": "WU",
+   "name": "Würzburg",
+   "region": "BY",
+   "lat": 49.791,
+   "lon": 9.953,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail"
+   ]
+  },
+  {
+   "id": "R",
+   "name": "Regensburg",
+   "region": "BY",
+   "lat": 49.013,
+   "lon": 12.102,
+   "size": 2,
+   "hubs": [
+    "road",
+    "river"
+   ]
+  },
+  {
+   "id": "IN",
+   "name": "Ingolstadt",
+   "region": "BY",
+   "lat": 48.766,
+   "lon": 11.425,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "BA",
+   "name": "Bamberg",
+   "region": "BY",
+   "lat": 49.898,
+   "lon": 10.902,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "PA",
+   "name": "Passau",
+   "region": "BY",
+   "lat": 48.574,
+   "lon": 13.461,
+   "size": 1,
+   "hubs": [
+    "road",
+    "river"
+   ]
+  },
+  {
+   "id": "RO",
+   "name": "Rosenheim",
+   "region": "BY",
+   "lat": 47.857,
+   "lon": 12.128,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "BT",
+   "name": "Bayreuth",
+   "region": "BY",
+   "lat": 49.945,
+   "lon": 11.578,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Frankfurt",
+   "region": "RM",
+   "lat": 50.11,
+   "lon": 8.682,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail",
+    "air"
+   ]
+  },
+  {
+   "id": "WI",
+   "name": "Wiesbaden",
+   "region": "RM",
+   "lat": 50.078,
+   "lon": 8.24,
+   "size": 2,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "MZ",
+   "name": "Mainz",
+   "region": "RM",
+   "lat": 49.993,
+   "lon": 8.247,
+   "size": 2,
+   "hubs": [
+    "road",
+    "river"
+   ]
+  },
+  {
+   "id": "DA",
+   "name": "Darmstadt",
+   "region": "RM",
+   "lat": 49.873,
+   "lon": 8.651,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "KS",
+   "name": "Kassel",
+   "region": "RM",
+   "lat": 51.312,
+   "lon": 9.479,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail"
+   ]
+  },
+  {
+   "id": "KO",
+   "name": "Koblenz",
+   "region": "RM",
+   "lat": 50.356,
+   "lon": 7.598,
+   "size": 1,
+   "hubs": [
+    "road",
+    "river"
+   ]
+  },
+  {
+   "id": "SB",
+   "name": "Saarbrücken",
+   "region": "RM",
+   "lat": 49.24,
+   "lon": 6.997,
+   "size": 2,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "KL",
+   "name": "Kaiserslautern",
+   "region": "RM",
+   "lat": 49.444,
+   "lon": 7.769,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "GI",
+   "name": "Gießen",
+   "region": "RM",
+   "lat": 50.584,
+   "lon": 8.678,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "FD",
+   "name": "Fulda",
+   "region": "RM",
+   "lat": 50.551,
+   "lon": 9.676,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "TR",
+   "name": "Trier",
+   "region": "RM",
+   "lat": 49.75,
+   "lon": 6.637,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Köln",
+   "region": "NRW",
+   "lat": 50.938,
+   "lon": 6.96,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail",
+    "river",
+    "air"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Düsseldorf",
+   "region": "NRW",
+   "lat": 51.227,
+   "lon": 6.774,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail",
+    "air"
+   ]
+  },
+  {
+   "id": "DO",
+   "name": "Dortmund",
+   "region": "NRW",
+   "lat": 51.514,
+   "lon": 7.468,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Essen",
+   "region": "NRW",
+   "lat": 51.456,
+   "lon": 7.012,
+   "size": 2,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "DU",
+   "name": "Duisburg",
+   "region": "NRW",
+   "lat": 51.434,
+   "lon": 6.762,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail",
+    "river"
+   ]
+  },
+  {
+   "id": "BN",
+   "name": "Bonn",
+   "region": "NRW",
+   "lat": 50.737,
+   "lon": 7.098,
+   "size": 2,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "MS",
+   "name": "Münster",
+   "region": "NRW",
+   "lat": 51.961,
+   "lon": 7.626,
+   "size": 2,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "BI",
+   "name": "Bielefeld",
+   "region": "NRW",
+   "lat": 52.021,
+   "lon": 8.535,
+   "size": 2,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "AC",
+   "name": "Aachen",
+   "region": "NRW",
+   "lat": 50.776,
+   "lon": 6.084,
+   "size": 2,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "W",
+   "name": "Wuppertal",
+   "region": "NRW",
+   "lat": 51.256,
+   "lon": 7.15,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "PB",
+   "name": "Paderborn",
+   "region": "NRW",
+   "lat": 51.719,
+   "lon": 8.754,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "HH",
+   "name": "Hamburg",
+   "region": "N",
+   "lat": 53.551,
+   "lon": 9.994,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail",
+    "sea",
+    "air"
+   ]
+  },
+  {
+   "id": "HB",
+   "name": "Bremen",
+   "region": "N",
+   "lat": 53.079,
+   "lon": 8.802,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail",
+    "sea"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Hannover",
+   "region": "N",
+   "lat": 52.376,
+   "lon": 9.732,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail",
+    "air"
+   ]
+  },
+  {
+   "id": "KI",
+   "name": "Kiel",
+   "region": "N",
+   "lat": 54.323,
+   "lon": 10.123,
+   "size": 2,
+   "hubs": [
+    "road",
+    "sea"
+   ]
+  },
+  {
+   "id": "HL",
+   "name": "Lübeck",
+   "region": "N",
+   "lat": 53.866,
+   "lon": 10.687,
+   "size": 1,
+   "hubs": [
+    "road",
+    "sea"
+   ]
+  },
+  {
+   "id": "OS",
+   "name": "Osnabrück",
+   "region": "N",
+   "lat": 52.279,
+   "lon": 8.047,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "BS",
+   "name": "Braunschweig",
+   "region": "N",
+   "lat": 52.269,
+   "lon": 10.521,
+   "size": 2,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "OL",
+   "name": "Oldenburg",
+   "region": "N",
+   "lat": 53.143,
+   "lon": 8.214,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "GOE",
+   "name": "Göttingen",
+   "region": "N",
+   "lat": 51.541,
+   "lon": 9.916,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "WOB",
+   "name": "Wolfsburg",
+   "region": "N",
+   "lat": 52.423,
+   "lon": 10.787,
+   "size": 1,
+   "hubs": [
+    "road",
+    "rail"
+   ]
+  },
+  {
+   "id": "BHV",
+   "name": "Bremerhaven",
+   "region": "N",
+   "lat": 53.54,
+   "lon": 8.581,
+   "size": 1,
+   "hubs": [
+    "road",
+    "sea"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Berlin",
+   "region": "O",
+   "lat": 52.52,
+   "lon": 13.405,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail",
+    "air"
+   ]
+  },
+  {
+   "id": "L",
+   "name": "Leipzig",
+   "region": "O",
+   "lat": 51.34,
+   "lon": 12.375,
+   "size": 3,
+   "hubs": [
+    "road",
+    "rail",
+    "air"
+   ]
+  },
+  {
+   "id": "DD",
+   "name": "Dresden",
+   "region": "O",
+   "lat": 51.05,
+   "lon": 13.737,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail",
+    "river"
+   ]
+  },
+  {
+   "id": "MD",
+   "name": "Magdeburg",
+   "region": "O",
+   "lat": 52.131,
+   "lon": 11.64,
+   "size": 2,
+   "hubs": [
+    "road",
+    "river"
+   ]
+  },
+  {
+   "id": "EF",
+   "name": "Erfurt",
+   "region": "O",
+   "lat": 50.978,
+   "lon": 11.029,
+   "size": 2,
+   "hubs": [
+    "road",
+    "rail"
+   ]
+  },
+  {
+   "id": "HRO",
+   "name": "Rostock",
+   "region": "O",
+   "lat": 54.092,
+   "lon": 12.099,
+   "size": 2,
+   "hubs": [
+    "road",
+    "sea"
+   ]
+  },
+  {
+   "id": "P",
+   "name": "Potsdam",
+   "region": "O",
+   "lat": 52.391,
+   "lon": 13.065,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Chemnitz",
+   "region": "O",
+   "lat": 50.833,
+   "lon": 12.924,
+   "size": 2,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "HAL",
+   "name": "Halle",
+   "region": "O",
+   "lat": 51.483,
+   "lon": 11.97,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "J",
+   "name": "Jena",
+   "region": "O",
+   "lat": 50.927,
+   "lon": 11.589,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "CB",
+   "name": "Cottbus",
+   "region": "O",
+   "lat": 51.756,
+   "lon": 14.333,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  },
+  {
+   "id": "SN",
+   "name": "Schwerin",
+   "region": "O",
+   "lat": 53.636,
+   "lon": 11.401,
+   "size": 1,
+   "hubs": [
+    "road"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "a": "S",
+   "b": "HN",
+   "mode": "road",
+   "label": "A81",
+   "km": 50
+  },
+  {
+   "a": "HN",
+   "b": "MA",
+   "mode": "road",
+   "label": "A6",
+   "km": 81
+  },
+  {
+   "a": "MA",
+   "b": "HD",
+   "mode": "road",
+   "label": "A656",
+   "km": 22
+  },
+  {
+   "a": "HD",
+   "b": "KA",
+   "mode": "road",
+   "label": "A5",
+   "km": 58
+  },
+  {
+   "a": "KA",
+   "b": "PF",
+   "mode": "road",
+   "label": "A8",
+   "km": 30
+  },
+  {
+   "a": "PF",
+   "b": "S",
+   "mode": "road",
+   "label": "A8",
+   "km": 46
+  },
+  {
+   "a": "S",
+   "b": "UL",
+   "mode": "road",
+   "label": "A8",
+   "km": 88
+  },
+  {
+   "a": "UL",
+   "b": "A",
+   "mode": "road",
+   "label": "A8",
+   "km": 82
+  },
+  {
+   "a": "A",
+   "b": "M",
+   "mode": "road",
+   "label": "A8",
+   "km": 69
+  },
+  {
+   "a": "KA",
+   "b": "FR",
+   "mode": "road",
+   "label": "A5",
+   "km": 146
+  },
+  {
+   "a": "S",
+   "b": "RT",
+   "mode": "road",
+   "label": "B27",
+   "km": 39
+  },
+  {
+   "a": "S",
+   "b": "KN",
+   "mode": "road",
+   "label": "A81",
+   "km": 151
+  },
+  {
+   "a": "HN",
+   "b": "WU",
+   "mode": "road",
+   "label": "A81",
+   "km": 109
+  },
+  {
+   "a": "F",
+   "b": "DA",
+   "mode": "road",
+   "label": "A5",
+   "km": 32
+  },
+  {
+   "a": "DA",
+   "b": "HD",
+   "mode": "road",
+   "label": "A5",
+   "km": 64
+  },
+  {
+   "a": "MA",
+   "b": "DA",
+   "mode": "road",
+   "label": "A67",
+   "km": 55
+  },
+  {
+   "a": "F",
+   "b": "WU",
+   "mode": "road",
+   "label": "A3",
+   "km": 119
+  },
+  {
+   "a": "WU",
+   "b": "N",
+   "mode": "road",
+   "label": "A3",
+   "km": 109
+  },
+  {
+   "a": "N",
+   "b": "IN",
+   "mode": "road",
+   "label": "A9",
+   "km": 98
+  },
+  {
+   "a": "IN",
+   "b": "M",
+   "mode": "road",
+   "label": "A9",
+   "km": 86
+  },
+  {
+   "a": "N",
+   "b": "R",
+   "mode": "road",
+   "label": "A3",
+   "km": 109
+  },
+  {
+   "a": "R",
+   "b": "PA",
+   "mode": "road",
+   "label": "A3",
+   "km": 135
+  },
+  {
+   "a": "R",
+   "b": "M",
+   "mode": "road",
+   "label": "A93",
+   "km": 128
+  },
+  {
+   "a": "M",
+   "b": "RO",
+   "mode": "road",
+   "label": "A8",
+   "km": 63
+  },
+  {
+   "a": "N",
+   "b": "BA",
+   "mode": "road",
+   "label": "A73",
+   "km": 62
+  },
+  {
+   "a": "N",
+   "b": "BT",
+   "mode": "road",
+   "label": "A9",
+   "km": 80
+  },
+  {
+   "a": "BT",
+   "b": "J",
+   "mode": "road",
+   "label": "A9",
+   "km": 133
+  },
+  {
+   "a": "WU",
+   "b": "FD",
+   "mode": "road",
+   "label": "A7",
+   "km": 106
+  },
+  {
+   "a": "F",
+   "b": "WI",
+   "mode": "road",
+   "label": "A66",
+   "km": 39
+  },
+  {
+   "a": "WI",
+   "b": "MZ",
+   "mode": "road",
+   "label": "A643",
+   "km": 15
+  },
+  {
+   "a": "MZ",
+   "b": "DA",
+   "mode": "road",
+   "label": "A60",
+   "km": 39
+  },
+  {
+   "a": "F",
+   "b": "GI",
+   "mode": "road",
+   "label": "A5",
+   "km": 64
+  },
+  {
+   "a": "GI",
+   "b": "KS",
+   "mode": "road",
+   "label": "A5/A7",
+   "km": 120
+  },
+  {
+   "a": "F",
+   "b": "FD",
+   "mode": "road",
+   "label": "A66",
+   "km": 105
+  },
+  {
+   "a": "FD",
+   "b": "KS",
+   "mode": "road",
+   "label": "A7",
+   "km": 105
+  },
+  {
+   "a": "KS",
+   "b": "GOE",
+   "mode": "road",
+   "label": "A7",
+   "km": 48
+  },
+  {
+   "a": "MZ",
+   "b": "KO",
+   "mode": "road",
+   "label": "A61",
+   "km": 75
+  },
+  {
+   "a": "F",
+   "b": "K",
+   "mode": "road",
+   "label": "A3",
+   "km": 186
+  },
+  {
+   "a": "KO",
+   "b": "K",
+   "mode": "road",
+   "label": "A61",
+   "km": 96
+  },
+  {
+   "a": "KO",
+   "b": "TR",
+   "mode": "road",
+   "label": "A1",
+   "km": 117
+  },
+  {
+   "a": "TR",
+   "b": "SB",
+   "mode": "road",
+   "label": "A1",
+   "km": 76
+  },
+  {
+   "a": "SB",
+   "b": "KL",
+   "mode": "road",
+   "label": "A6",
+   "km": 74
+  },
+  {
+   "a": "KL",
+   "b": "MA",
+   "mode": "road",
+   "label": "A6",
+   "km": 62
+  },
+  {
+   "a": "KL",
+   "b": "MZ",
+   "mode": "road",
+   "label": "A63",
+   "km": 85
+  },
+  {
+   "a": "K",
+   "b": "D",
+   "mode": "road",
+   "label": "A3",
+   "km": 42
+  },
+  {
+   "a": "D",
+   "b": "DU",
+   "mode": "road",
+   "label": "A3",
+   "km": 28
+  },
+  {
+   "a": "DU",
+   "b": "E",
+   "mode": "road",
+   "label": "A40",
+   "km": 21
+  },
+  {
+   "a": "E",
+   "b": "DO",
+   "mode": "road",
+   "label": "A40",
+   "km": 39
+  },
+  {
+   "a": "DO",
+   "b": "MS",
+   "mode": "road",
+   "label": "A1",
+   "km": 62
+  },
+  {
+   "a": "MS",
+   "b": "OS",
+   "mode": "road",
+   "label": "A1",
+   "km": 56
+  },
+  {
+   "a": "DO",
+   "b": "W",
+   "mode": "road",
+   "label": "A1",
+   "km": 44
+  },
+  {
+   "a": "W",
+   "b": "K",
+   "mode": "road",
+   "label": "A1",
+   "km": 46
+  },
+  {
+   "a": "K",
+   "b": "BN",
+   "mode": "road",
+   "label": "A555",
+   "km": 30
+  },
+  {
+   "a": "K",
+   "b": "AC",
+   "mode": "road",
+   "label": "A4",
+   "km": 78
+  },
+  {
+   "a": "DO",
+   "b": "PB",
+   "mode": "road",
+   "label": "A44",
+   "km": 112
+  },
+  {
+   "a": "PB",
+   "b": "KS",
+   "mode": "road",
+   "label": "A44",
+   "km": 82
+  },
+  {
+   "a": "BI",
+   "b": "DO",
+   "mode": "road",
+   "label": "A2",
+   "km": 113
+  },
+  {
+   "a": "BI",
+   "b": "H",
+   "mode": "road",
+   "label": "A2",
+   "km": 111
+  },
+  {
+   "a": "BI",
+   "b": "OS",
+   "mode": "road",
+   "label": "A33",
+   "km": 54
+  },
+  {
+   "a": "PB",
+   "b": "BI",
+   "mode": "road",
+   "label": "A33",
+   "km": 45
+  },
+  {
+   "a": "OS",
+   "b": "HB",
+   "mode": "road",
+   "label": "A1",
+   "km": 125
+  },
+  {
+   "a": "HB",
+   "b": "HH",
+   "mode": "road",
+   "label": "A1",
+   "km": 116
+  },
+  {
+   "a": "HH",
+   "b": "KI",
+   "mode": "road",
+   "label": "A7",
+   "km": 105
+  },
+  {
+   "a": "HH",
+   "b": "HL",
+   "mode": "road",
+   "label": "A1",
+   "km": 70
+  },
+  {
+   "a": "H",
+   "b": "HH",
+   "mode": "road",
+   "label": "A7",
+   "km": 161
+  },
+  {
+   "a": "H",
+   "b": "BS",
+   "mode": "road",
+   "label": "A2",
+   "km": 67
+  },
+  {
+   "a": "BS",
+   "b": "WOB",
+   "mode": "road",
+   "label": "A39",
+   "km": 30
+  },
+  {
+   "a": "BS",
+   "b": "MD",
+   "mode": "road",
+   "label": "A2",
+   "km": 95
+  },
+  {
+   "a": "H",
+   "b": "GOE",
+   "mode": "road",
+   "label": "A7",
+   "km": 114
+  },
+  {
+   "a": "HB",
+   "b": "OL",
+   "mode": "road",
+   "label": "A28",
+   "km": 49
+  },
+  {
+   "a": "HB",
+   "b": "BHV",
+   "mode": "road",
+   "label": "A27",
+   "km": 65
+  },
+  {
+   "a": "OL",
+   "b": "OS",
+   "mode": "road",
+   "label": "A29",
+   "km": 118
+  },
+  {
+   "a": "H",
+   "b": "HB",
+   "mode": "road",
+   "label": "A27",
+   "km": 122
+  },
+  {
+   "a": "MD",
+   "b": "B",
+   "mode": "road",
+   "label": "A2",
+   "km": 156
+  },
+  {
+   "a": "B",
+   "b": "P",
+   "mode": "road",
+   "label": "A10",
+   "km": 33
+  },
+  {
+   "a": "B",
+   "b": "L",
+   "mode": "road",
+   "label": "A9",
+   "km": 182
+  },
+  {
+   "a": "L",
+   "b": "HAL",
+   "mode": "road",
+   "label": "A14",
+   "km": 39
+  },
+  {
+   "a": "HAL",
+   "b": "MD",
+   "mode": "road",
+   "label": "A14",
+   "km": 92
+  },
+  {
+   "a": "L",
+   "b": "DD",
+   "mode": "road",
+   "label": "A14",
+   "km": 122
+  },
+  {
+   "a": "DD",
+   "b": "C",
+   "mode": "road",
+   "label": "A4",
+   "km": 75
+  },
+  {
+   "a": "C",
+   "b": "L",
+   "mode": "road",
+   "label": "A72",
+   "km": 83
+  },
+  {
+   "a": "C",
+   "b": "J",
+   "mode": "road",
+   "label": "A4",
+   "km": 115
+  },
+  {
+   "a": "J",
+   "b": "EF",
+   "mode": "road",
+   "label": "A4",
+   "km": 48
+  },
+  {
+   "a": "EF",
+   "b": "KS",
+   "mode": "road",
+   "label": "A4/A7",
+   "km": 139
+  },
+  {
+   "a": "EF",
+   "b": "BA",
+   "mode": "road",
+   "label": "A71/A73",
+   "km": 147
+  },
+  {
+   "a": "B",
+   "b": "HRO",
+   "mode": "road",
+   "label": "A19",
+   "km": 238
+  },
+  {
+   "a": "HRO",
+   "b": "HL",
+   "mode": "road",
+   "label": "A20",
+   "km": 117
+  },
+  {
+   "a": "HH",
+   "b": "SN",
+   "mode": "road",
+   "label": "A24",
+   "km": 114
+  },
+  {
+   "a": "SN",
+   "b": "B",
+   "mode": "road",
+   "label": "A24",
+   "km": 223
+  },
+  {
+   "a": "B",
+   "b": "CB",
+   "mode": "road",
+   "label": "A13",
+   "km": 129
+  },
+  {
+   "a": "CB",
+   "b": "DD",
+   "mode": "road",
+   "label": "A15/A13",
+   "km": 108
+  },
+  {
+   "a": "DD",
+   "b": "B",
+   "mode": "road",
+   "label": "A13",
+   "km": 201
+  },
+  {
+   "a": "J",
+   "b": "L",
+   "mode": "road",
+   "label": "A9",
+   "km": 87
+  }
+ ],
+ "notes": {
+  "regionShapes": "Bölge alanlarını şehirlerin Voronoi hücrelerinden (ülke ana hattına kırpılarak) hesapla; resmi eyalet sınırı gerekmiyor.",
+  "hubs": "road dışındaki hub'lar (rail, sea, river, air) ileride tren/gemi/uçak modları için. Şimdilik sadece road kullanılır.",
+  "km": "Yaklaşık değerler; dengeyi bozmaz. İleride OSRM gibi bir kaynakla bir kez hesaplanıp güncellenebilir."
+ }
+}

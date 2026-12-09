@@ -1,0 +1,74 @@
+{
+ "schema": 1,
+ "countries": [
+  {
+   "id": "DE",
+   "status": "active",
+   "map": "map_de_full.json",
+   "currency": "EUR"
+  },
+  {
+   "id": "AT",
+   "status": "planned",
+   "currency": "EUR"
+  },
+  {
+   "id": "NL",
+   "status": "planned",
+   "currency": "EUR"
+  },
+  {
+   "id": "PL",
+   "status": "planned",
+   "currency": "PLN"
+  },
+  {
+   "id": "FR",
+   "status": "planned",
+   "currency": "EUR"
+  },
+  {
+   "id": "TR",
+   "status": "planned",
+   "currency": "TRY"
+  }
+ ],
+ "transfer": {
+  "note": "Ülkeler arası para aktarımı: gerçek hayattaki gibi limitli ve kesintili.",
+  "feeRate": 0.08,
+  "minFee": 500,
+  "dailyLimitShareOfNetWorth": 0.15,
+  "cooldownHours": 24
+ },
+ "transportModes": [
+  {
+   "id": "road",
+   "status": "active",
+   "vehicles": [
+    "van",
+    "lkw75",
+    "lkw18"
+   ]
+  },
+  {
+   "id": "courier",
+   "status": "planned",
+   "note": "Şehir içi motorlu kurye; kısa, hızlı mini görevler"
+  },
+  {
+   "id": "rail",
+   "status": "planned",
+   "note": "rail hub'ları arasında, büyük hacim, yavaş"
+  },
+  {
+   "id": "sea",
+   "status": "planned",
+   "note": "sea hub'ları ve ülkeler arası"
+  },
+  {
+   "id": "air",
+   "status": "planned",
+   "note": "air hub'ları, pahalı ve hızlı, ekspres"
+  }
+ ]
+}

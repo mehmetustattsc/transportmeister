@@ -598,6 +598,13 @@
     "otherStartPrice": 60000,
     "interRegionPayloadT": 3.5
   },
+  "feel": {
+    "note": "His turu (brif §15). Patlatma jokerleri: başlangıç sayısı, her seviye atlamada sırayla birine +jokerPerLevelUp, merge sandığında +jokerPerChest. Kazanılan patlatma bölümünde kalan her hamle rokete dönüşür: rocketBonusPerMove € (bölümle birlikte ödenir).",
+    "jokerStart": { "hammer": 3, "row": 2, "col": 2, "shuffle": 2 },
+    "jokerPerLevelUp": 1,
+    "jokerPerChest": 1,
+    "rocketBonusPerMove": 10
+  },
   "strategy": {
     "note": "Strateji katmanı (brif 12-E). Memnuniyet 0–5 (şirket geneli): her teslimatta puan = base + kusursuz − gecikme − eksik yük − kural ihlali, ortalamaya weight kadar yaklaşır. Yeni siparişin ücreti ×(1 + (memnuniyet − 3) × payPerStar); vipFrom üstünde vipChance olasılıkla VIP sipariş ×vipMul. Şube aynı anda en fazla branchCapacity araç gönderir (merkez hqCapacity).",
     "satisfaction": {

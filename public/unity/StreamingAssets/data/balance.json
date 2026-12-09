@@ -605,6 +605,30 @@
     "jokerPerChest": 1,
     "rocketBonusPerMove": 10
   },
+  "orders": {
+    "difficulty": {
+      "note": "Sipariş zorluğu (brif §15-7). Siparişin ücreti ÷ o şehirdeki açık siparişlerin ortalama ücreti: mediumFrom üstü Orta, hardFrom üstü Zor. Bölüm siparişi izler: hamle/üretim hakkı ×movesMul (en az minMoves), patlatmada +extraCrates kasa.",
+      "mediumFrom": 0.95,
+      "hardFrom": 1.2,
+      "movesMul": { "easy": 1.0, "medium": 0.9, "hard": 0.8 },
+      "extraCrates": { "easy": 0, "medium": 1, "hard": 3 },
+      "minMoves": 8
+    }
+  },
+  "lose": {
+    "note": "Kaybetmenin bedeli (brif §15-9). Siparişli bölüm kaybedilirse sipariş gider. +5 hamle (merge'de +10 üretim): günde extraMovesDailyFree kez ücretsiz, sonra siparişin ücretinin extraMovesPriceShare kadarı (en az extraMovesMin €), bölüm başına en fazla maxExtraPerLevel. Orta/Zor sipariş kaybında memnuniyet satisfactionDrop kadar düşer.",
+    "extraMovesDailyFree": 1,
+    "extraMovesPriceShare": 0.15,
+    "extraMovesMin": 150,
+    "maxExtraPerLevel": 2,
+    "extraMoves": 5,
+    "extraTaps": 10,
+    "satisfactionDrop": { "easy": 0, "medium": 0.15, "hard": 0.3 }
+  },
+  "streak": {
+    "note": "Kazanma serisi (brif §15-9): art arda kazanılan siparişli bölümler. Seri 1, 2, 3+ sonraki bölüme başlangıç hediyesi verir (patlatma: roket, bomba, forklift; merge'de her hediye için tahtaya bir üst seviye eşya). Kaybedince sıfırlanır; depo işi seriyi etkilemez.",
+    "rewards": [ ["rocket"], ["rocket", "bomb"], ["rocket", "bomb", "forklift"] ]
+  },
   "strategy": {
     "note": "Strateji katmanı (brif 12-E). Memnuniyet 0–5 (şirket geneli): her teslimatta puan = base + kusursuz − gecikme − eksik yük − kural ihlali, ortalamaya weight kadar yaklaşır. Yeni siparişin ücreti ×(1 + (memnuniyet − 3) × payPerStar); vipFrom üstünde vipChance olasılıkla VIP sipariş ×vipMul. Şube aynı anda en fazla branchCapacity araç gönderir (merkez hqCapacity).",
     "satisfaction": {

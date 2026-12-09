@@ -524,3 +524,94 @@ Mehmet'in tercihi: fazla çocuksu/oyuncak değil. **Logistics Empire ve Grok'un 
 **Dikkat:**
 - Unity build ile aynı anda çalıştırma; dizüstü ısınır.
 - İndirme yaklaşık 10 GB tutar; disk yerini önce kontrol et.
+
+## 15. His turu: "Oyunun içinde kalmak istiyorum" (10 Aralık gecesi)
+
+**Sorun (Mehmet, build 38'i sıfırdan oynadıktan sonra):** "Toon Blast ya da Tasty Travels hissinden çok uzağız. Ben bile oyunun içinde kalmak istemiyorum."
+
+**Bu turun tek hedefi:** Mevcut ekranların hissi ve görselliği. **Yeni sistem ekleme**; sadece aşağıdakiler.
+
+Kendi ekran görüntüleri: `docs/ref/test038/` klasöründe `patlatma.png`, `yukleme.png`, `personel.png`.
+
+**Ölçüt:** Her ekran Toon Blast, Royal Match ve Tasty Travels ekranlarının yanına konduğunda "aynı ligde" görünmeli. Her adımda kendine sor: "Bu ekranda 30 saniye durmak keyifli mi?"
+
+### 1. Patlatma ekranı: baştan görsel (en yüksek öncelik)
+Ekran görüntüsündeki sorunlar ve çözümleri:
+- **Renkli kare zeminler kaldırılacak.** Parçaların kendisi oyunun yıldızı:
+  - Büyük, parlak, tombul, ışık alan nesneler.
+  - Her renk tek bir nesne: kırmızı oyuncak araba, yeşil elma, sarı bant, mavi şişe, mor kese kâğıdı.
+  - Silüetleri birbirinden çok farklı olsun; renk körü biri de ayırt edebilmeli.
+  - Hücre zemini koyu, yarı saydam, yumuşak köşeli bir tahta. Tahtanın etrafında kalın, parlak bir çerçeve.
+- **Arka plan bir mekân olsun:** sıcak ışıklı bir depo ya da yükleme rampası, bulanık derinlik. Düz renk değil. Bölümün adına göre değişebilir (Elektronikçi, Liman…).
+- **Üst bar:**
+  - Hedef kartı simgeyle: koli simgesi, büyük sayı, her toplananda simgeye uçan koli ve "pop".
+  - Hamle sayısı yuvarlak bir rozette, son 5 hamlede kırmızı nabız.
+- **Alt bar: jokerler** (Mehmet'in 6. notu), dört tane:
+  - **Çekiç:** tek hücreyi kırar.
+  - **Forklift kolu:** bir satırı temizler.
+  - **Vinç:** bir sütunu temizler.
+  - **Karıştır:** tahtayı karıştırır.
+
+  Her birinden başlangıçta 2–3 tane verilir; seviye ödülü, sandık ve ileride mağazayla artar. Kullanırken hedef seçme önizlemesi gösterilir.
+- **Koli olan kareler de kaydırılabilir** (Mehmet'in 4. notu). Koli, sıradan bir parça gibi yer değiştirebilir; açığa çıkarma kuralı aynen kalır.
+- **His listesi:**
+  - Kaydırmada yumuşak geçiş, geçersiz kaydırmada küçük sallanma.
+  - Patlamada parçacık, ufak ekran sarsıntısı ve tok bir ses.
+  - Düşüşte squash-stretch.
+  - Zincirde perdesi yükselen ses ve büyüyen "Süper / Harika / Muhteşem" yazısı.
+  - Güçlendirici birleşmesinde ekran parlaması.
+  - Bölüm sonunda kalan hamleler roketlere dönüşüp patlar (Toon Blast'taki gibi), bonus para gelir.
+- **Hata:** Ekranda takılı kalan beyaz dokunma izi düzeltilecek (Mehmet'in 5. notu).
+
+### 2. Merge ekranı
+Aynı kurallarla:
+- Kare zeminler sade, eşyalar büyük ve parlak.
+- Arka plan bir mekân.
+- Üretici büyük ve canlı bir makine olsun; dokununca titresin, eşya fırlatsın.
+- Birleşmede parıltı ve "pop".
+
+### 3. Yükleme ve Ağır Yük ekranı: baştan görsel
+Ekran görüntüsündeki sorunlar: Tam tepeden düz kamera, bütün koliler aynı turuncu blok, alttaki boş gri bantlar ekranın üçte birini yiyor.
+- **Kamera:** Hafif yandan ve yukarıdan (yaklaşık 45°). Kasanın yan duvarı açık ya da yarı saydam. Gerçek bir kamyon/panelvan modeli, sıcak ışık, zeminde gölge. Referanslar: `docs/ref/agir_yuk_gemini.png`, `docs/ref/kamyon_oyuncak_grok.jpg`.
+- **Parçalar çeşitli olsun:** ahşap sandık, karton koli, varil, paletli makine, kırılacak (cam işaretli) kutu. Durak rengi parçanın üstünde küçük bir etiket olarak durur, bütün parçayı boyamaz.
+- **Bantlar:** Gerçek hareket eden konveyörler, üzerlerinde bekleyen parçalar 3D görünsün. Boşalınca daralsın ya da kaybolsun, ekranı yemesin.
+- **Yola çıkış anı:** Kapı kapanır, motor sesi, kamyon kadrajdan çıkar, ödül sayacı sayarak dolar.
+- Normal bölümün otomatik ödül yüklemesi de aynı sahneyi kullanır.
+
+### 4. Kutlama anları (Mehmet'in 1. notu)
+"Tebrikler" yazan sade paneller kalkacak. Yerine sahneler:
+- **Yeni dükkân / şube:** Kamera binanın etrafında yaklaşık 180° yavaşça döner, bina "pop" ile kurulur, konfeti, Lena kısa bir cümle söyler, "Devam" düğmesi. Her yeni şubede aynısı.
+- **Yeni araç:** Araç bir sahnede (garaj kapısı açılır) döner platformda tanıtılır; adı, kapasitesi, hızı büyük yazılır; konfeti.
+- **Yeni şoför:** Portre büyük kartla girer, adı, uzmanlığı, tek cümlelik kişiliği; el sallama ya da hafif zıplama.
+- **Seviye atlama:** Yıldız rozeti büyür ve parlar, ödüller tek tek sayılır.
+- **Bölge açılışı:** Harita sisi dağılır, kamera yeni bölgeye kayar.
+
+### 5. Oyuncu seviye rozeti (Mehmet'in 7. notu)
+Sol üstteki seviye, yuvarlak halka yerine **büyük bir yıldızın içinde** gösterilir: parlak, altın renkli, ilerleme yıldızın kenarında dolsun. Portrenin yanına ya da köşesine otursun.
+
+### 6. Sipariş paneli ve "Sonraki bölüm" (Mehmet'in 2. notu)
+- İkisi aynı işi yapıyor gibi görünüyor ve kafa karıştırıyor. **Tek akış:** Haritada boşta araç varsa ana düğme **"Sipariş seç"** olur. Sipariş seçilince bölüm başlar. Ayrı bir "Sonraki bölüm" düğmesi kalkar.
+- Bütün araçlar yoldaysa ana düğme **"Depo işi"** olur (mevcut kural).
+
+### 7. Sipariş = zorluk seçimi (Mehmet'in 3. notu)
+Şu an kârlı sipariş her zaman en iyi seçim; bu düzeltilecek.
+- Her siparişin bir **zorluk rozeti** olur: Kolay, Orta, Zor (1–3 yıldız ya da renk).
+- Bölüm zorluğu siparişe göre ayarlanır. Pahalı sipariş daha az hamle, daha fazla engel ya da Ağır Yük kuralları demek; ucuz sipariş kolay ve hızlı bir bölüm.
+- **Kaybedilen pahalı sipariş:** Sipariş kaybolmaz ama memnuniyet biraz düşer; yeniden denenebilir.
+- **Uzak rota** kamyonu daha uzun süre bağlar; kartta süre açıkça yazar.
+- Böylece oyuncu her seçimde düşünür: garantici mi oynayacak, risk mi alacak?
+- Bütün oranlar `balance.json` → `orders.difficulty` içinde tutulur.
+
+### 8. Küçük düzeltmeler
+- **Personel paneli:** İsim kartın üst kenarına yapışık, kişilik satırı portrenin altına taşıyor. Düzen temizlenecek, metinler taşmayacak.
+- Bütün panellerde metin taşması kontrol edilecek (iPhone genişliği).
+
+### Kurallar
+- **Sadece ücretsiz kaynaklar**, `CREDITS.md` güncel.
+  - Parça modelleri: Kenney, Quaternius ya da kendi basit 3D modellerimiz.
+  - Sahne ışığı: URP.
+  - Ses: Kenney.
+- Mekanik kurallar ve onaylı ekonomi değişmez (7. maddedeki zorluk ayarı hariç).
+- Her adımdan sonra kod gizli repoya, web build `/unity/`'ye, PROGRESS.md güncellenir.
+- Sabah için Türkçe **"Sabah özeti"** yazılır. Her adım için **önce/sonra ekran görüntüsünü** `docs/progress_shots/` klasörüne koy; Mehmet telefondan açmadan da farkı görebilsin.
+- Acele yok: bu turun ölçüsü özellik sayısı değil, his.

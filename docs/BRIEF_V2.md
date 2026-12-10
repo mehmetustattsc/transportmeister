@@ -736,3 +736,58 @@ Bütün ödül sayıları `balance.json` içinde tutulur. Ekonomi bozulmamalı: 
 ### Kurallar
 - §11 ve §15'teki kurallar aynen geçerli: ücretsiz kaynak, her adımda gönder ve yayınla, önce/sonra ekran görüntüleri `docs/progress_shots/` altına, sabah özeti.
 - **Önemli:** Bir adımı yetiştiremeyeceksen yarım bırakma; bitmiş adımları kaliteli yayınla, kalanı PROGRESS.md'de "sıradaki" olarak yaz.
+
+## 17. Build 47 sonrası (10 Aralık sabahı)
+
+**Onaylananlar:**
+- 16-1, 16-2 ve 16-5 yapıldı.
+- Tempo tablosu Mehmet'in onayına sunuldu (sayılar aşağıda yorumlanırsa uygulanır).
+- Sıra: **16-3, 16-4 ve 16-6 devam ediyor.** Bu bölümdeki yeni maddeler onlarla birlikte yapılır.
+
+### 1. Çift yükleme ekranı → tek, güzel açılış ekranı
+**Sorun:** Önce Unity'nin yükleme ekranı çıkıyor, ardından gri bir "Veriler yükleniyor…" ekranı geliyor (ekran görüntüsü: `docs/ref/test038/veriler_yukleniyor.png`). Siyah bantlar var ve iki ayrı ekran rahatsız ediyor.
+
+**Çözüm:**
+- **Tek bir açılış ekranı:**
+  - Logo "Transportmeister" (rozet stili).
+  - Altında bir yolda ilerleyen kamyon animasyonu, ilerleme çubuğu, dönen ipuçları ("İpucu: Kapıya yakın kutular ilk durağa iner").
+  - Arkada harita ya da depo görseli. Siyah bant yok, ekranın tamamı.
+- **Veriler ayrıca beklenmesin:**
+  - JSON verileri ya build'e gömülür ya da Unity yüklenirken paralel çekilir.
+  - Oyun açıldığında ikinci bir bekleme ekranı olmamalı.
+  - Gerekirse aynı açılış ekranı tek bir ilerleme çubuğuyla devam eder.
+- HTML yükleyici ile oyun içindeki ilk ekran **aynı görsel** olsun, geçiş fark edilmesin.
+
+### 2. Güçlendirici birleşmeleri: koreografi (Mehmet: "akıcı değil")
+Birleşim efektleri var, ama "bir anda patlıyor" hissi veriyor. Her birleşim kısa bir **koreografiyle** oynanmalı. Toplam süre 0,8–1,4 sn; dokunuş çok hızlı tekrarlanırsa hızlansın.
+
+- **Roket + roket:**
+  1. İki roket birbirine doğru kayar ve iç içe girer.
+  2. Ortada birlikte dönerek hızlanır (0,4 sn, artan vınlama).
+  3. Kısa bir parlamayla biri satır, diğeri sütun boyunca iz bırakarak fırlar.
+  4. Geçtikleri parçalar sırayla (dalga gibi) patlar.
+- **Roket + bomba:** Bomba roketleri yutar, büyüyerek titrer (0,4 sn), sonra 3 satır ve 3 sütun boyunca kalın roket demetleri aynı anda fırlar.
+- **Bomba + bomba:** İki bomba birleşip büyük bir bombaya dönüşür, ekran hafifçe kararır, şişer, sonra 5×5 şok dalgası halka halka yayılır.
+- **Forklift + roket/bomba:** Forklift o renkteki parçalara tek tek ışın atar. Her biri sırayla rokete/bombaya dönüşür (hızlı tıklama sesleri), sonra hepsi sırayla ateşlenir.
+- **Forklift + forklift:** İki forklift birleşir ve tahtanın bir kenarından diğerine **süpürge gibi** geçer. Önünde parçalar dalga dalga patlar, arkasında parıltı bırakır. Sonunda "Tahta temiz!" yazısı ve büyük kutlama.
+- **Genel:**
+  - Parçalar patlarken birden değil dalga hâlinde kaybolsun (merkezden dışarı ya da güzergâh boyunca, 20–40 ms aralıkla).
+  - Kıvılcım, toz ve küçük kutu parçaları saçılsın.
+  - Düşüş sonrasında hafif esneme olsun.
+  - Kombinasyon sırasında yeni giriş kilitlenir. Bittiğinde tahta akıcı şekilde dolar.
+
+### 3. Yükleme sahnesi hâlâ aynı (16-3)
+- Mehmet'in build 47 görüntüsü: `docs/ref/test038/yukleme_build47.png`. Sahne neredeyse değişmemiş; bu, bir sonraki işin **ilk** maddesi.
+- 16-3'teki tarif geçerli. Ek gözlemler:
+  - **Tavan:** Üst kısımda anlamsız gri şeritler ve askılar var. Ya gerçek bir depo tavanı olsun ya da hiç olmasın; kamera kamyona yaklaşsın.
+  - **Bantlar ve ara alan:** Alt bant alanı hâlâ ekranın üçte birini kaplıyor ve çoğu boş gri. Boş bantlar gizlensin. Ara alan iki küçük slot olarak kamyonun yanına alınsın.
+  - **Kamyon:** Kasanın içi düz turuncu bloklarla dolu, kamyon ise ekranın ancak üçte biri. Kamyon ekranın en az %60'ını kaplasın ve içindeki parçalar gerçek nesneler gibi görünsün.
+
+### Sıra
+1. 17-1 Tek açılış ekranı (kısa iş).
+2. 16-3 + 17-3 Yükleme sahnesi.
+3. 17-2 Birleşim koreografileri.
+4. 16-4 Merge tahtası.
+5. 16-6 Kazanma hissi (sözleşmeler → günlük giriş ödülü → günlük görevler → kilometre taşları).
+
+Kurallar aynen geçerli.

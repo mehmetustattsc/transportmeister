@@ -502,7 +502,7 @@
     ]
   },
   "profile": {
-    "note": "Oyuncu seviyesi (brif 13-4). XP: kazanılan bölüm, teslimat, kusursuz yükleme, şube. Seviye L→L+1 için gereken XP = base + step × (L−1). Seviye atlayınca para (moneyPerLevel × yeni seviye) ve her wrenchEvery seviyede anahtar. Bölgeler map_de_full.json unlock.level ile açılır.",
+    "note": "Oyuncu seviyesi (brif 13-4). XP: kazanılan bölüm, teslimat, kusursuz yükleme, şube. Seviye L→L+1 için gereken XP = base + step × (L−1) + quad × (L−1)² (brif §16-5: daha dik). Seviye atlayınca para (moneyPerLevel × yeni seviye) ve her wrenchEvery seviyede anahtar. Bölgeler map_de_full.json unlock.level ile açılır.",
     "xp": {
       "levelWin": 60,
       "perfectLevel": 10,
@@ -511,8 +511,9 @@
       "branch": 120
     },
     "curve": {
-      "base": 100,
-      "step": 40,
+      "base": 150,
+      "step": 30,
+      "quad": 1.5,
       "max": 60
     },
     "levelUp": {
@@ -588,14 +589,21 @@
     ]
   },
   "regions": {
-    "note": "Bölgeli harita (brif 13-5). Bölge tanımları map_de_full.json içinde. Seçilmeyen başlangıç bölgeleri otherStart seviyesinde ya da fiyatıyla açılır. Bölgeler arası sipariş: iki bölgede de şube + taşıma kapasitesi en az interRegionPayloadT ton olan araç.",
+    "note": "Bölgeli harita (brif 13-5). Bölge tanımları map_de_full.json içinde. Seçilmeyen başlangıç bölgeleri otherStartLevel + otherStartBranches şube ile ya da otherStartPrice ile açılır; kilitli bölgeler (map_de_full.json unlock) ayrıca açık HER bölgede lockedBranches şube ister; seviye yoluyla açılan diğer başlangıç bölgeleri de açık her bölgede otherStartBranches şube ister (brif §16-5, Tools/tempo_sim.py varyant B). Bölgeler arası sipariş: iki bölgede de şube + taşıma kapasitesi en az interRegionPayloadT ton olan araç.",
     "startHq": {
       "SW": "HN",
       "RM": "DA",
       "NRW": "W"
     },
-    "otherStartLevel": 5,
-    "otherStartPrice": 60000,
+    "otherStartLevel": 15,
+    "otherStartPrice": 250000,
+    "otherStartBranches": 1,
+    "lockedBranches": 2,
+    "discovery": {
+      "note": "Brif §16-5: açık her bölgede önce start kadar şehir bilinir (merkeze ya da giriş şehrine yoldan en yakın), her everyLevels seviyede bir şehir daha; şube açılan şehrin yol komşuları da keşfedilir.",
+      "start": 3,
+      "everyLevels": 2
+    },
     "interRegionPayloadT": 3.5
   },
   "feel": {

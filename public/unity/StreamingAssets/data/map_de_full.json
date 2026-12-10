@@ -974,8 +974,8 @@
    "color": "#5fbf6b",
    "startable": false,
    "unlock": {
-    "level": 8,
-    "price": 150000
+    "level": 18,
+    "price": 300000
    }
   },
   {
@@ -989,8 +989,8 @@
    "color": "#7d6be0",
    "startable": false,
    "unlock": {
-    "level": 14,
-    "price": 300000
+    "level": 28,
+    "price": 600000
    }
   },
   {
@@ -1004,8 +1004,8 @@
    "color": "#2fb5a8",
    "startable": false,
    "unlock": {
-    "level": 20,
-    "price": 500000
+    "level": 40,
+    "price": 1000000
    }
   }
  ],

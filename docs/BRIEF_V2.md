@@ -791,3 +791,35 @@ Birleşim efektleri var, ama "bir anda patlıyor" hissi veriyor. Her birleşim k
 5. 16-6 Kazanma hissi (sözleşmeler → günlük giriş ödülü → günlük görevler → kilometre taşları).
 
 Kurallar aynen geçerli.
+
+## 18. Test notları (10 Aralık öğlen, Mehmet)
+
+### 1. HATA: Zor bölümlerden sonra eksik kargo gönderimi
+- Zor (ve bazen Orta) siparişlerde bölüm **kazanıldığı hâlde** yükleme eksik gönderimle bitiyor ("Eksik gönder %9x").
+- **Şüphe:** Zorlukla blast'a eklenen ek kasalar (`extraCrates` 1/3) ya da kamyon büyüklüğüne göre artan kasa hedefi ile kamyon kapasitesi ve yükleme parçaları arasında uyumsuzluk var.
+- **Kural:** Bulmaca kazanıldıysa yükleme **her zaman %100** sığar, eksik gönderim çıkmaz. "Eksik gönder" sadece oyuncu Ağır Yük'te kendisi yarım bırakmayı seçerse vardır.
+- Bütün zorluk × araç × durak sayısı kombinasyonları için otomatik bir kontrol yaz: bölüm hedefi = yüklenen parçalar = kamyona sığan.
+
+### 2. Merge: hedefler net görünsün
+- Üstteki hedef şeridinde her hedef büyük ve net olsun: ürünün kendisi (eşya ikonuyla aynı), altında "0/2" sayacı.
+- Tamamlanan hedef yeşil tik alsın, sıradaki öne çıksın.
+- Silüet kullanılıyorsa bile hangi ürün olduğu anlaşılmalı.
+
+### 3. Merge: tamamlanan ürün tahtadan gitsin
+- Hedefteki ürün üretildiği anda **tahtadan kalkar** ve kavisli bir uçuşla üstteki hedef kartına gider (kart "pop" yapar, sayaç artar).
+- Hücre boşalır. Şu an ürün tahtada kalıp yer kaplıyor.
+
+### 4. Merge: somun ve vida tahtada hazır durmasın
+- Yan zincir eşyaları (vida → somun → 🔧) başlangıçta tahtaya konmaz.
+- Ana zincirde her birleştirmede küçük bir şansla (örneğin %15) birleşmenin yanına bir **vida** düşer. Vidalar birleşerek somun, somunlar birleşerek İngiliz anahtarı olur. Anahtar oluşunca tahtadan kalkar ve sayaca uçar.
+- Yani anahtar, birleştirdikçe "çalışarak" kazanılır.
+
+### 5. Merge: başlangıçtaki anlamsız eşyalar
+- Bazen başlangıçta hazır bir **posta çuvalı** (zincirin en üstü) duruyor: ne birleşiyor ne hedefe yarıyor. Bu yasak:
+  - Başlangıç tahtasındaki her eşya ya bir hedef zincirine ait ve birleştirilebilir (o zincirin en üst basamağı değil) olmalı, ya da hedefin kendisi olmalı ve hemen hedefe uçmalı.
+  - Zincirin en üst basamağı hedef değilse tahtaya hiç konmaz.
+  - Ödül eşyaları (para destesi gibi) dokununca toplanır ve tahtadan kalkar.
+- Bunu da bölüm üretici kontrolüne ekle: tahtada "işe yaramayan" eşya kalmasın.
+
+### Sıra
+§18'in 1. maddesi bir hata olduğu için **önce** yapılır. Sonra 18-2…5. Ardından 17'den kalanlar ve 16-6 (kazanma hissi, arayüz).

@@ -803,7 +803,8 @@ Kurallar aynen geçerli.
 ### 2. Merge: hedefler net görünsün
 - Üstteki hedef şeridinde her hedef büyük ve net olsun: ürünün kendisi (eşya ikonuyla aynı), altında "0/2" sayacı.
 - Tamamlanan hedef yeşil tik alsın, sıradaki öne çıksın.
-- Silüet kullanılıyorsa bile hangi ürün olduğu anlaşılmalı.
+- **Hedefler gizli olmasın:** silüet, gri, "?" ya da kapalı kart kullanma. Ürün baştan tam renkli ve açıkça görünsün.
+- Hedef şeridi tahtanın ya da başka bir panelin arkasında kalmasın; küçük ekranda (iPhone) da tam görünsün.
 
 ### 3. Merge: tamamlanan ürün tahtadan gitsin
 - Hedefteki ürün üretildiği anda **tahtadan kalkar** ve kavisli bir uçuşla üstteki hedef kartına gider (kart "pop" yapar, sayaç artar).

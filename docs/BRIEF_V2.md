@@ -640,3 +640,99 @@ Sol üstteki seviye, yuvarlak halka yerine **büyük bir yıldızın içinde** g
 - **Ağır Yük:** Kurallar aynı. Pahalı ağır yük siparişini kaybetmek orta/zor sayılır.
 - **Can sistemi yok.** Enerjiyi filo sağlıyor.
 - **Sayılar `balance.json` içinde:** `lose.extraMovesDailyFree`, `lose.extraMovesPriceShare`, `lose.extraMovesMin`, `lose.maxExtraPerLevel`, `lose.satisfactionDrop.{easy,medium,hard}`, `streak.rewards`.
+
+## 16. Build 42 sonrası: düzeltmeler, güçlendirici birleşmeleri, tempo ve "kazanma hissi" (10 Aralık)
+
+Mehmet build 42'yi oynadı. Görüşü: "Adım adım ilerliyoruz, test aşaması için istediğim noktaya yaklaşıyoruz ama hedeften hâlâ uzağız." Sıra öneme göre; acele yok. Bu gece bitmeyen maddeler bir sonraki geceye kalır, ama yapılan her şey kaliteli olmalı.
+
+### 1. Hızlı düzeltmeler
+- **Geri okla kaçış:** Siparişli bölümde geri oka basınca onay kartı çıkar: "Siparişi bırakıyor musun? Müşteri işi başka firmaya verir." Evet derse sipariş gider (kayıp kuralı aynen, seri sıfırlanır); Hayır derse bölüme döner. Depo işinde onay gerekmez.
+- **"Sipariş seç" çift düğme (15-6 düzelmemiş):** Haritada üstte büyük bir "Sipariş seç" düğmesi, altta araç kartlarında yine "Sipariş seç" var. **Tek düğme kalacak:**
+  - Ekranın altındaki büyük ana düğme: "Sipariş seç". Boşta olan ilk aracı (en uygun olanı) alır ve onun sipariş panelini açar.
+  - Araç kartlarında düğme yok, sadece durum görünür. Karta dokunmak o aracı seçer; ana düğme onun için çalışır.
+  - Bütün araçlar yoldaysa ana düğme "Depo işi" olur.
+  - **Rota düğmesi kalır** (Mehmet beğendi).
+- **Araç modeli:** "Yeni araç" sahnesinde, garajda, haritada ve yükleme sahnesinde her araç türünün **kendi modeli** olmalı: Panelvan = van, 7,5 t = kasalı kamyon, 18 t = tır. Şu an hep aynı yeşil pikap görünüyor. Kenney Car Kit gibi ücretsiz (CC0) setlerde van ve kamyon var; gerekirse basit kasalı kamyon modelini kendimiz yaparız.
+
+### 2. Güçlendirici birleşmeleri (patlatma)
+İki güçlendirici yan yana kaydırılınca birleşik ve **daha büyük** etki olmalı (şu an yok):
+
+| Birleşim | Etki |
+|---|---|
+| Roket + roket | Artı şeklinde: satır ve sütun birlikte |
+| Roket + bomba | 3 satır + 3 sütun genişliğinde dev artı |
+| Bomba + bomba | 5×5 dev patlama |
+| Forklift + roket | O renkteki bütün parçalar rokete döner ve sırayla ateşlenir |
+| Forklift + bomba | O renkteki bütün parçalar bombaya döner ve patlar |
+| Forklift + forklift | Bütün tahta temizlenir (en büyük an) |
+
+**Efektler** (Mehmet: "henüz istediğim seviyede değil"):
+- Her güçlendiricinin kendi görsel imzası olsun: roket iz bırakarak uçsun, bomba şok dalgası ve kıvılcım saçsın, forklift parlayan ışınlarla rengi toplasın.
+- Birleşimlerde ekran sarsıntısı, beyaz parlama, ağır çekim anı (0,15 sn) ve daha tok ses.
+- Bunlar Toon Blast ve Royal Match'teki büyük anlar gibi hissettirmeli.
+
+**Bölüm sonu finali:** Bölüm kazanılınca önce tahtada **kullanılmamış güçlendiriciler** sırayla kendiliğinden patlar, sonra kalan hamleler roketlere dönüşüp ateşlenir. Her patlama küçük bonus para getirir; ekranda sayaç sayarak dolar.
+
+### 3. Yükleme sahnesi: üçüncü ve odaklı tur
+Üç turdur en zayıf ekran bu. Bu madde tek başına bir sahne turu:
+- **Kamyon büyük olacak:** Ekranın genişliğini dolduran gerçek araç (araç türüne göre). Kasa açık, yan duvar yarı saydam, içi aydınlık.
+- **Mekân:** Depo rampası, zeminde çizgiler, yanda forklift ve paletler, sıcak ışık, yumuşak gölgeler. Ekran boş ve soluk kalmayacak.
+- **Parçalar:**
+  - Hepsi aynı turuncu blok değil; sandık, koli, varil, paletli makine, cam işaretli kutu.
+  - Malzeme dokusu ve kenar ışığı olsun.
+  - Durak rengi küçük bir etiket olarak durur.
+- **Alt bölüm:**
+  - Bantlar kompakt olsun.
+  - Bant bitince alan daralır ve kamyon büyür.
+  - Düğmeler tek sıra ve okunaklı.
+- **Ölçüt:** `docs/ref/agir_yuk_gemini.png` ile yan yana konunca aynı ailedenmiş gibi dursun.
+
+### 4. Merge tahtası
+- Başlangıçta tahta **daha dolu** olsun: eşyalar, streç filmler, yığınlar. Boş gri alan az olsun.
+- Eşyalar daha büyük ve parlak olsun.
+- Hedef şeridindeki simgeler net olsun: ürünün kendisi, yanında "2/3" gibi sayı.
+- Örnek ekran: `docs/ref/merge_ornek_tasty_travels.png`.
+
+### 5. Tempo: bölgeler çok erken açılıyor
+**Sorun:** Oyuncu 8. seviyede, hiç şubesi yok, 2 aracı var, ama 5 bölgeden 3'ü açık ve bir sürü şehirde iş yapabiliyor. Bu oyun uzun soluklu planlanıyor; bu tempo çok hızlı.
+
+**Yeni kurallar:**
+- **Kademeli şehir açılımı:**
+  - Başlangıç bölgesinde önce sadece merkez ve ona en yakın 2–3 şehir açık; diğer şehirler "keşfedilmemiş" ve sisli.
+  - Yeni şehirler seviyeyle ya da yakınına şube açınca açılır.
+  - Harita yavaş yavaş genişler.
+- **Diğer başlangıç bölgeleri:** 5. seviye / €60.000 yerine **seviye 15 + en az 1 şube** ya da yüksek bir fiyat.
+- **Kilitli bölgeler** (`map_de_full.json` içindeki sayılar) yaklaşık iki katına çıkar: Bavyera 18, Kuzey 28, Doğu 40 civarı. Ek şart: bulunduğun bölgede en az 2 şube.
+- **XP eğrisi** daha dik olmalı.
+- **Hedef tempo:**
+  - İlk yeni bölge yaklaşık 3–4 saatlik oyunda açılsın (birkaç günlük normal oyun).
+  - İkinci bölge 10+ saat.
+  - Simülasyonla kontrol et; tabloyu PROGRESS.md'ye yaz, onaya sun.
+
+### 6. "Kazanma hissi" ve hedefler (oyuncuyu tutan katman)
+Mehmet: "Oyuncu oynadıkça sürekli bir şeyler kazandığını hissetmeli ve kendine hedef koymalı. Şu an 'şu siparişi illa teslim etmeliyim' hissi yok."
+
+Öncelik sırasıyla:
+1. **Müşteri sözleşmeleri** (bu en önemlisi, o "illa teslim etmeliyim" hissini verir):
+   - Kurgu firma adlarıyla özel müşteriler. Örnekler: "Neckar Elektrik", "Schwarzwald Mobilya". Gerçek marka adı kullanılmaz.
+   - Bir sözleşme şöyle olur: "3 gün içinde 5 teslimat → €X bonus + 10 🔧 + memnuniyet." Haritada ve sipariş panelinde ilerleme çubuğuyla görünür.
+   - Süre yaklaştıkça kart kırmızıya döner ve uyarır.
+   - Bitince büyük bir kutlama ve yeni bir sözleşme teklifi gelir.
+2. **Günlük giriş ödülü:**
+   - 7 günlük takvim, ödüller giderek büyür. 7. gün büyük bir sandık: joker + anahtar + para.
+   - Seri kaçarsa takvim baştan başlamaz, olduğu günde bekler (cezalandırma yok).
+3. **Günlük görevler:**
+   - Günde 3 küçük görev. Örnekler: "3 teslimat yap", "1 kusursuz yükleme", "40 kırmızı araba patlat", "1 merge bölümü kazan".
+   - Hepsi bitince günlük sandık açılır.
+   - Haftalık büyük sandık: 7 günde 15 görev.
+4. **Kilometre taşları ve sadakat:**
+   - Şirket hedefleri panelinde ilerleme çubukları. Örnekler: "100. teslimat", "Filo: 5 araç", "İlk şube", "Şirket değeri €1 milyon".
+   - Her taşta ödül ve kısa bir kutlama.
+   - Ara sıra "Firmadan hediye: 3 anahtar" gibi sürpriz paketler gelir (günde en fazla bir).
+5. **"Sen yokken"** özeti (mevcut), ödül anı gibi büyütülür: sayaçlar sayarak dolar.
+
+Bütün ödül sayıları `balance.json` içinde tutulur. Ekonomi bozulmamalı: ödüller ağırlıkla joker, anahtar ve hızlandırma olsun, para küçük kalsın.
+
+### Kurallar
+- §11 ve §15'teki kurallar aynen geçerli: ücretsiz kaynak, her adımda gönder ve yayınla, önce/sonra ekran görüntüleri `docs/progress_shots/` altına, sabah özeti.
+- **Önemli:** Bir adımı yetiştiremeyeceksen yarım bırakma; bitmiş adımları kaliteli yayınla, kalanı PROGRESS.md'de "sıradaki" olarak yaz.

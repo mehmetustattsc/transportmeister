@@ -608,7 +608,12 @@
   },
   "feel": {
     "note": "His turu (brif §15). Patlatma jokerleri: başlangıç sayısı, her seviye atlamada sırayla birine +jokerPerLevelUp, merge sandığında +jokerPerChest. Kazanılan patlatma bölümünde kalan her hamle rokete dönüşür: rocketBonusPerMove € (bölümle birlikte ödenir).",
-    "jokerStart": { "hammer": 3, "row": 2, "col": 2, "shuffle": 2 },
+    "jokerStart": {
+      "hammer": 3,
+      "row": 2,
+      "col": 2,
+      "shuffle": 2
+    },
     "jokerPerLevelUp": 1,
     "jokerPerChest": 1,
     "rocketBonusPerMove": 10
@@ -618,8 +623,16 @@
       "note": "Sipariş zorluğu (brif §15-7). Siparişin ücreti ÷ o şehirdeki açık siparişlerin ortalama ücreti: mediumFrom üstü Orta, hardFrom üstü Zor. Bölüm siparişi izler: hamle/üretim hakkı ×movesMul (en az minMoves), patlatmada +extraCrates kasa.",
       "mediumFrom": 0.95,
       "hardFrom": 1.2,
-      "movesMul": { "easy": 1.0, "medium": 0.9, "hard": 0.8 },
-      "extraCrates": { "easy": 0, "medium": 1, "hard": 3 },
+      "movesMul": {
+        "easy": 1.0,
+        "medium": 0.9,
+        "hard": 0.8
+      },
+      "extraCrates": {
+        "easy": 0,
+        "medium": 1,
+        "hard": 3
+      },
       "minMoves": 8
     }
   },
@@ -631,11 +644,28 @@
     "maxExtraPerLevel": 2,
     "extraMoves": 5,
     "extraTaps": 10,
-    "satisfactionDrop": { "easy": 0, "medium": 0.15, "hard": 0.3 }
+    "satisfactionDrop": {
+      "easy": 0,
+      "medium": 0.15,
+      "hard": 0.3
+    }
   },
   "streak": {
     "note": "Kazanma serisi (brif §15-9): art arda kazanılan siparişli bölümler. Seri 1, 2, 3+ sonraki bölüme başlangıç hediyesi verir (patlatma: roket, bomba, forklift; merge'de her hediye için tahtaya bir üst seviye eşya). Kaybedince sıfırlanır; depo işi seriyi etkilemez.",
-    "rewards": [ ["rocket"], ["rocket", "bomb"], ["rocket", "bomb", "forklift"] ]
+    "rewards": [
+      [
+        "rocket"
+      ],
+      [
+        "rocket",
+        "bomb"
+      ],
+      [
+        "rocket",
+        "bomb",
+        "forklift"
+      ]
+    ]
   },
   "strategy": {
     "note": "Strateji katmanı (brif 12-E). Memnuniyet 0–5 (şirket geneli): her teslimatta puan = base + kusursuz − gecikme − eksik yük − kural ihlali, ortalamaya weight kadar yaklaşır. Yeni siparişin ücreti ×(1 + (memnuniyet − 3) × payPerStar); vipFrom üstünde vipChance olasılıkla VIP sipariş ×vipMul. Şube aynı anda en fazla branchCapacity araç gönderir (merkez hqCapacity).",
@@ -663,6 +693,240 @@
       "expressTime": 0.9,
       "heavyPay": 1.05,
       "heavyPayloadT": 3.5
+    }
+  },
+  "goals": {
+    "_note": "Brief 16-6: contracts, daily login, daily tasks, milestones, surprise gift. Rewards are mostly jokers, wrenches (anahtar) and speed-ups; money stays small.",
+    "contracts": {
+      "fromDeliveries": 1,
+      "firms": [
+        "Neckar Elektrik",
+        "Schwarzwald Mobilya",
+        "Rheintal Gıda",
+        "Bodensee Kahve",
+        "Alb Kâğıt",
+        "Main Tekstil",
+        "Odenwald Oyuncak",
+        "Pfalz Bağcılık",
+        "Kraichgau Fırın",
+        "Hohenlohe Makine"
+      ],
+      "steps": [
+        {
+          "deliveries": 3,
+          "hours": 24,
+          "reward": {
+            "money": 250,
+            "wrenches": 5,
+            "jokers": 1,
+            "boosts": 1
+          }
+        },
+        {
+          "deliveries": 5,
+          "hours": 72,
+          "reward": {
+            "money": 400,
+            "wrenches": 10,
+            "jokers": 2,
+            "boosts": 1
+          }
+        },
+        {
+          "deliveries": 7,
+          "hours": 72,
+          "reward": {
+            "money": 600,
+            "wrenches": 12,
+            "jokers": 3,
+            "boosts": 2
+          }
+        },
+        {
+          "deliveries": 10,
+          "hours": 96,
+          "reward": {
+            "money": 800,
+            "wrenches": 15,
+            "jokers": 4,
+            "boosts": 2
+          }
+        }
+      ],
+      "satisfaction": 0.2,
+      "warnShare": 0.25
+    },
+    "login": [
+      {
+        "money": 100
+      },
+      {
+        "jokers": 1
+      },
+      {
+        "wrenches": 3
+      },
+      {
+        "boosts": 1
+      },
+      {
+        "jokers": 2
+      },
+      {
+        "wrenches": 5
+      },
+      {
+        "money": 300,
+        "wrenches": 8,
+        "jokers": 3,
+        "boosts": 2
+      }
+    ],
+    "daily": {
+      "perDay": 3,
+      "tasks": [
+        {
+          "id": "deliver",
+          "text": "{0} teslimat yap",
+          "target": 3
+        },
+        {
+          "id": "perfect",
+          "text": "{0} kusursuz yükleme",
+          "target": 1
+        },
+        {
+          "id": "pop",
+          "text": "{0} parça patlat",
+          "target": 120
+        },
+        {
+          "id": "merge",
+          "text": "{0} birleştirme bölümü kazan",
+          "target": 1
+        },
+        {
+          "id": "win",
+          "text": "{0} bölüm kazan",
+          "target": 2
+        },
+        {
+          "id": "combo",
+          "text": "{0} güçlendirici birleştir",
+          "target": 2
+        }
+      ],
+      "taskReward": {
+        "wrenches": 1
+      },
+      "chest": {
+        "money": 150,
+        "wrenches": 3,
+        "jokers": 2,
+        "boosts": 1
+      },
+      "weeklyTasks": 15,
+      "weeklyChest": {
+        "money": 500,
+        "wrenches": 12,
+        "jokers": 5,
+        "boosts": 3
+      }
+    },
+    "milestones": [
+      {
+        "kind": "deliveries",
+        "text": "{0}. teslimat",
+        "targets": [
+          10,
+          25,
+          50,
+          100,
+          250,
+          500
+        ],
+        "reward": {
+          "wrenches": 5,
+          "jokers": 2,
+          "boosts": 1
+        }
+      },
+      {
+        "kind": "trucks",
+        "text": "Filo: {0} araç",
+        "targets": [
+          2,
+          3,
+          5,
+          8,
+          12
+        ],
+        "reward": {
+          "wrenches": 6,
+          "jokers": 2
+        }
+      },
+      {
+        "kind": "branches",
+        "text": "{0} şube",
+        "targets": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "reward": {
+          "wrenches": 8,
+          "boosts": 2
+        }
+      },
+      {
+        "kind": "level",
+        "text": "Seviye {0}",
+        "targets": [
+          5,
+          10,
+          15,
+          20
+        ],
+        "reward": {
+          "jokers": 3,
+          "boosts": 1
+        }
+      },
+      {
+        "kind": "value",
+        "text": "Şirket değeri {0}",
+        "targets": [
+          50000,
+          200000,
+          1000000
+        ],
+        "reward": {
+          "money": 500,
+          "wrenches": 10,
+          "jokers": 3
+        }
+      }
+    ],
+    "gift": {
+      "fromDeliveries": 3,
+      "chance": 0.5,
+      "options": [
+        {
+          "wrenches": 3
+        },
+        {
+          "jokers": 2
+        },
+        {
+          "boosts": 2
+        },
+        {
+          "wrenches": 2,
+          "jokers": 1
+        }
+      ]
     }
   }
 }

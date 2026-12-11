@@ -99,7 +99,7 @@ Yeni döngü kanıtlanmış "bulmaca + meta" formülünü izliyor (Chrome Valley
 
 - Her adımdan sonra iki şey yapılır:
   - Kod gizli `transportmeister-unity` reposuna gönderilir.
-  - WebGL build `transportmeister` reposunda `public/unity/` altına yayınlanır: https://mehmetustattsc.github.io/transportmeister/unity/
+  - WebGL build `transportmeister` reposunda `public/unity/` altına yayınlanır: https://meistergames.github.io/transportmeister/unity/
 - `docs/PROGRESS.md` güncel tutulur. En üstte Türkçe kısa özet olur: ne yapıldı, telefonda neyi test etmeliyim, onayımı bekleyen kararlar.
 - Mehmet iPhone'dan test ediyor. Dokunmatik kontrol ve dikey ekran esas alınır.
 - Tam test koşulmaz, hızlı kontrol yeterli. Sentry eklenmez.

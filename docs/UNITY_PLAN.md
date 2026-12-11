@@ -54,7 +54,7 @@ Referans dosya: `src/index.template.html`.
 ## Unity kurulumu
 
 - Unity 6.6 ve URP kullanılır. Proje yolu: `C:\Users\nisam\Desktop\Meister_games\Transportmeister`.
-- Kaynak kod ayrı ve **gizli** bir repoda tutulur: `mehmetustattsc/transportmeister-unity`. Unity `.gitignore` eklenir, büyük dosyalar için Git LFS kullanılır.
+- Kaynak kod ayrı ve **gizli** bir repoda tutulur: `meistergames/transportmeister-unity`. Unity `.gitignore` eklenir, büyük dosyalar için Git LFS kullanılır.
 - Klasör yapısı:
   - `Assets/_Project/Scripts/{Core,Data,Map,Loading,Economy,Drivers,UI}`
   - `Assets/_Project/Scenes`
